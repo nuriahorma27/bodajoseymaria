@@ -63,25 +63,22 @@ img,svg.art{ display:block; width:100%; max-width:100%; }
 
 /* ---------- Fondo fijo + cartulina flotante ---------- */
 .page-backdrop{
-  position:fixed; inset:0; z-index:-1;
+  position:fixed; inset:0; z-index:-1; overflow:hidden;
   background-color:var(--paper-2);
-  background-image:
-    radial-gradient(ellipse at 18% 8%, rgba(183,194,168,.4), transparent 55%),
-    radial-gradient(ellipse at 85% 95%, rgba(192,138,62,.1), transparent 55%),
-    linear-gradient(rgba(248,244,233,.72),rgba(248,244,233,.72)),
-    url("assets/fondo-patio-wide.jpg");
-  background-size:auto,auto,cover,cover;
-  background-position:center,center,center,center;
-  background-repeat:no-repeat;
+  background-image:url("assets/fondo-patio-wide.jpg");
+  background-size:cover; background-position:center 35%; background-repeat:no-repeat;
   background-attachment:fixed;
+  background-blend-mode:multiply;
+  filter:saturate(.8) brightness(1.1);
+}
+.page-backdrop::after{
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(ellipse at 50% 0%, rgba(248,244,233,.2), transparent 55%);
 }
 @media(max-width:760px){
   .page-backdrop{
-    background-image:
-      radial-gradient(ellipse at 18% 8%, rgba(183,194,168,.4), transparent 55%),
-      radial-gradient(ellipse at 85% 95%, rgba(192,138,62,.1), transparent 55%),
-      linear-gradient(rgba(248,244,233,.72),rgba(248,244,233,.72)),
-      url("assets/fondo-patio-tall.jpg");
+    background-image:url("assets/fondo-patio-tall.jpg");
+    background-position:center;
     background-attachment:scroll;
   }
 }
@@ -388,7 +385,11 @@ input[type="checkbox"]:checked::after{ transform:scale(1); }
     <h2 id="form-modal-title">¿Nos acompañáis?</h2>
     <form class="wedding-form" id="weddingForm">
       <p class="sr-only"><label>No rellenes este campo: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
-      <div class="form-progress"><span class="active" data-dot="0">Datos personales</span><span data-dot="1">Alergias</span></div>
+      <div class="form-progress">
+        <span class="active" data-dot="0">Datos personales</span>
+        <span data-dot="1">Alergias</span>
+        <span data-dot="2">Transporte</span>
+      </div>
 
       <section class="form-step active" data-step="0">
         <div class="name-fields">
@@ -408,16 +409,33 @@ input[type="checkbox"]:checked::after{ transform:scale(1); }
           <label class="form-field"><span>Nombre del acompañante</span><input type="text" name="nombre-acompanante" autocomplete="off" /></label>
           <label class="form-field"><span>Apellidos del acompañante</span><input type="text" name="apellidos-acompanante" autocomplete="off" /></label>
         </div>
-        <fieldset><legend>Autobús</legend>
-          <label><input type="checkbox" name="bus-ida" value="Sí" /> Bus de ida</label>
-          <label><input type="checkbox" name="bus-vuelta" value="Sí" /> Bus de vuelta a las 12h</label>
-        </fieldset>
         <div class="step-actions"><button class="button" type="button" data-next>Continuar</button></div>
       </section>
 
       <section class="form-step" data-step="1">
         <label class="form-field"><span>Tus alergias o intolerancias</span><textarea name="alergias" rows="2" placeholder="Si no tienes, déjalo en blanco"></textarea></label>
         <div id="companionAllergies" hidden><label class="form-field"><span>Alergias del acompañante</span><textarea name="alergias-acompanante" rows="2" placeholder="Si no tiene, déjalo en blanco"></textarea></label></div>
+        <div class="step-actions">
+          <button class="button ghost" type="button" data-back>Volver</button>
+          <button class="button" type="button" data-next>Continuar</button>
+        </div>
+      </section>
+
+      <section class="form-step" data-step="2">
+        <fieldset><legend>¿Vas en autobús?</legend>
+          <label><input type="radio" name="bus" value="No" checked /> No</label>
+          <label><input type="radio" name="bus" value="Ida" /> Ida</label>
+          <label><input type="radio" name="bus" value="Vuelta (00:00h)" /> Vuelta (00:00h)</label>
+          <label><input type="radio" name="bus" value="Ida y vuelta" /> Ida y vuelta</label>
+        </fieldset>
+        <div id="companionBus" hidden>
+          <fieldset><legend>¿Y tu acompañante?</legend>
+            <label><input type="radio" name="bus-acompanante" value="No" checked /> No</label>
+            <label><input type="radio" name="bus-acompanante" value="Ida" /> Ida</label>
+            <label><input type="radio" name="bus-acompanante" value="Vuelta (00:00h)" /> Vuelta (00:00h)</label>
+            <label><input type="radio" name="bus-acompanante" value="Ida y vuelta" /> Ida y vuelta</label>
+          </fieldset>
+        </div>
         <div class="step-actions">
           <button class="button ghost" type="button" data-back>Volver</button>
           <button class="button" type="submit">Enviar confirmación</button>
@@ -558,17 +576,19 @@ if (countdownFields.length) {
 /* Formulario de confirmación */
 const companionFields = document.getElementById('companionFields');
 const companionAllergies = document.getElementById('companionAllergies');
+const companionBus = document.getElementById('companionBus');
 const companionQuestion = document.getElementById('companionQuestion');
 document.querySelectorAll('input[name="asistencia"]').forEach(input => input.addEventListener('change', () => {
   const attending = input.value === 'Sí';
   companionQuestion.hidden = !attending;
   companionQuestion.querySelectorAll('input[name="acompanante"]').forEach(f => { f.required = attending; if (!attending) f.checked = false; });
-  if (!attending) { companionFields.hidden = true; companionAllergies.hidden = true; }
+  if (!attending) { companionFields.hidden = true; companionAllergies.hidden = true; companionBus.hidden = true; }
 }));
 document.querySelectorAll('input[name="acompanante"]').forEach(input => input.addEventListener('change', () => {
   const withCompanion = input.value === 'Sí';
   companionFields.hidden = !withCompanion;
   companionAllergies.hidden = !withCompanion;
+  companionBus.hidden = !withCompanion;
 }));
 
 const formSteps = [...document.querySelectorAll('.form-step')];
@@ -579,12 +599,16 @@ function showStep(i) {
   formSteps.forEach((s, idx) => s.classList.toggle('active', idx === i));
   dots.forEach((d, idx) => d.classList.toggle('active', idx <= i));
 }
-document.querySelector('[data-next]').addEventListener('click', () => {
-  const fields = [...formSteps[0].querySelectorAll('input,textarea')].filter(f => !f.disabled && !f.closest('[hidden]'));
+document.querySelectorAll('[data-next]').forEach(btn => btn.addEventListener('click', () => {
+  const step = btn.closest('.form-step');
+  const fields = [...step.querySelectorAll('input,textarea')].filter(f => !f.disabled && !f.closest('[hidden]'));
   if (!fields.every(f => f.reportValidity())) return;
-  showStep(1);
-});
-document.querySelector('[data-back]').addEventListener('click', () => showStep(0));
+  showStep(Number(step.dataset.step) + 1);
+}));
+document.querySelectorAll('[data-back]').forEach(btn => btn.addEventListener('click', () => {
+  const step = btn.closest('.form-step');
+  showStep(Number(step.dataset.step) - 1);
+}));
 
 const formModal = document.getElementById('form-modal');
 const weddingForm = document.getElementById('weddingForm');
@@ -596,6 +620,7 @@ document.querySelector('[data-open-form]').addEventListener('click', () => {
   weddingForm.reset();
   companionFields.hidden = true;
   companionAllergies.hidden = true;
+  companionBus.hidden = true;
   formModal.showModal();
   document.body.classList.add('modal-open');
 });
