@@ -86,7 +86,7 @@ img,svg.art{ display:block; width:100%; max-width:100%; }
 }
 .page-shell{
   position:relative; width:calc(100% - 140px); max-width:960px; margin:0 auto;
-  background:rgba(248,244,233,.62); box-shadow:0 25px 90px rgba(0,0,0,.45);
+  background:var(--paper); box-shadow:0 25px 90px rgba(0,0,0,.45);
   border:1px solid rgba(255,255,255,.12);
   overflow:hidden;
 }
@@ -142,7 +142,7 @@ img,svg.art{ display:block; width:100%; max-width:100%; }
 
 /* ---------- Hero: orla botánica sobre papel ---------- */
 .hero{
-  position:relative; padding:86px 24px 76px; background:rgba(248,244,233,.55);
+  position:relative; padding:86px 24px 76px; background:var(--paper);
   display:flex; align-items:center; justify-content:center; overflow:hidden; min-height:460px;
 }
 .hero-bg{ position:absolute; inset:0; z-index:0; }
@@ -160,7 +160,7 @@ img,svg.art{ display:block; width:100%; max-width:100%; }
 }
 
 /* ---------- El recorrido del día ---------- */
-.journey{ background:rgba(248,244,233,.6); padding:70px 6%; }
+.journey{ background:var(--paper); padding:70px 6%; }
 .itinerary-frame{
   max-width:620px; margin:0 auto; background:var(--paper);
   border:1px solid #d9d4c2; box-shadow:0 3px 10px rgba(0,0,0,.08);
@@ -169,19 +169,24 @@ img,svg.art{ display:block; width:100%; max-width:100%; }
 @media(max-width:700px){ .journey{ padding:56px 3%; } }
 .journey-cta{ text-align:center; margin-top:36px; }
 .journey-cta a{
-  text-decoration:none; font:10px var(--sans); letter-spacing:.14em; text-transform:uppercase;
-  border-bottom:1px solid var(--forest); padding-bottom:4px; color:var(--forest);
+  display:inline-flex; align-items:center; gap:8px; text-decoration:none; font:600 12px var(--sans);
+  letter-spacing:.14em; text-transform:uppercase; border-bottom:2px solid var(--forest); padding-bottom:5px; color:var(--forest-2);
 }
+.icon-arrow{ width:12px; height:12px; flex:0 0 auto; }
 
 /* ---------- Cuenta atrás (integrada en el hero) ---------- */
-.hero-countdown{ display:flex; justify-content:center; gap:14px; align-items:flex-start; margin-top:8px; }
+.hero-countdown{ display:flex; flex-wrap:wrap; justify-content:center; gap:14px; align-items:flex-start; margin-top:8px; max-width:100%; }
 .hero-countdown div{ display:grid; min-width:52px; }
 .hero-countdown strong{ font:300 clamp(18px,2.2vw,22px)/1.2 var(--clean-sans); font-variant-numeric:tabular-nums; color:#3f5c37; }
 .hero-countdown span{ font:11px/1.4 var(--clean-sans); letter-spacing:.08em; text-transform:uppercase; margin-top:6px; color:#3f5c37; }
 .hero-countdown b{ font:300 24px/1.2 var(--clean-sans); color:#3f5c37; }
+@media(max-width:360px){
+  .hero-countdown{ gap:8px; }
+  .hero-countdown div{ min-width:40px; }
+}
 
 /* ---------- Galería / recuerdos ---------- */
-.memory-gallery{ padding:0; background:rgba(248,247,241,.6); }
+.memory-gallery{ padding:0; background:#f8f7f1; }
 .gallery-heading{ text-align:center; padding:46px 20px 40px; }
 .gallery-heading h2{ font:400 clamp(30px,3.6vw,46px) var(--script); color:var(--forest); }
 .memory-viewport{ overflow:hidden; }
@@ -194,7 +199,7 @@ img,svg.art{ display:block; width:100%; max-width:100%; }
 .gallery-closing{ text-align:center; padding:34px 16px 50px; font:400 clamp(24px,3vw,34px) var(--script); color:var(--forest); }
 
 /* ---------- RSVP ---------- */
-.rsvp-band{ background:rgba(248,244,233,.6); }
+.rsvp-band{ background:var(--paper); }
 .rsvp{ display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; padding:64px 6%; }
 .rsvp-art{ aspect-ratio:1.15; background:transparent; box-shadow:none; padding:0; }
 .rsvp-photo-grid{ position:relative; display:flex; align-items:center; justify-content:center; width:100%; height:100%; }
@@ -216,7 +221,7 @@ img,svg.art{ display:block; width:100%; max-width:100%; }
 @media(max-width:760px){ .rsvp{ grid-template-columns:1fr; text-align:center; } .rsvp-copy p:not(.eyebrow){ margin-inline:auto; } }
 
 /* ---------- Lista de boda ---------- */
-.wedding-list{ text-align:center; padding:64px 6% 72px; background:rgba(236,226,205,.62); }
+.wedding-list{ text-align:center; padding:64px 6% 72px; background:var(--paper-2); }
 .wedding-list h2{ font-family:var(--display); font-size:clamp(28px,3.4vw,38px); }
 .wedding-list p:not(.eyebrow){ max-width:46ch; margin:20px auto; color:var(--ink-soft); }
 .account-wrap{
@@ -230,19 +235,19 @@ img,svg.art{ display:block; width:100%; max-width:100%; }
   font-weight:500; color:var(--ink); white-space:nowrap;
 }
 .copy-btn{
-  flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; gap:6px; background:var(--forest);
-  color:var(--paper); border:1px solid var(--forest); padding:9px 16px; border-radius:3px;
-  font:10px var(--sans); letter-spacing:.1em; text-transform:uppercase; cursor:pointer; transition:background .2s,color .2s;
+  flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px;
+  background:transparent; color:var(--forest-2); border:1px solid var(--line); border-radius:50%;
+  cursor:pointer; transition:background .2s,color .2s,border-color .2s;
 }
-.copy-btn:hover{ background:transparent; color:var(--forest); }
+.copy-btn svg{ width:16px; height:16px; }
+.copy-btn:hover{ background:var(--sage-light); border-color:var(--forest); }
 .copy-btn.copied{ background:var(--forest-2); color:var(--paper); border-color:var(--forest-2); }
 @media(max-width:480px){
-  .account-wrap{ flex-direction:column; padding:14px 16px; gap:10px; }
-  .copy-btn{ width:100%; }
+  .account-wrap{ padding:12px 10px 12px 18px; }
 }
 
 /* ---------- Preguntas frecuentes ---------- */
-.faq{ padding:64px 6% 72px; background:rgba(248,244,233,.6); text-align:center; }
+.faq{ padding:64px 6% 72px; background:var(--paper); text-align:center; }
 .faq h2{ font-family:var(--display); font-size:clamp(28px,3.4vw,38px); margin-bottom:38px; }
 .faq-list{ max-width:600px; margin:0 auto; text-align:left; }
 .faq-item{ border-bottom:1px solid var(--line); }
@@ -352,9 +357,11 @@ input[type="checkbox"]:checked::after{ transform:scale(1); }
 <!-- DÓNDE: recorrido del día -->
 <section class="journey" id="itinerario" aria-label="Recorrido de la boda">
   <div class="itinerary-frame">
-    <img src="assets/itinerario.png" alt="Itinerario ilustrado: ceremonia en la Basílica de Jesús de Medinaceli (Madrid), trayecto por la A-6 pasando por Torrelodones, y celebración en la Finca El Pendolero" />
+    <img src="assets/itinerario.jpg" alt="Itinerario ilustrado: ceremonia en la Basílica de Jesús de Medinaceli (Madrid), trayecto por la A-6 pasando por Torrelodones, y celebración en la Finca El Pendolero" loading="eager" />
   </div>
-  <p class="journey-cta"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Finca+El+Pendolero" target="_blank" rel="noopener">Cómo llegar ↗</a></p>
+  <p class="journey-cta"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Finca+El+Pendolero" target="_blank" rel="noopener">Cómo llegar
+    <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="8 7 17 7 17 16"/></svg>
+  </a></p>
 </section>
 
 <!-- GALERÍA: cada art-frame se sustituye por una foto real cuando lleguen -->
@@ -392,7 +399,9 @@ input[type="checkbox"]:checked::after{ transform:scale(1); }
       <p class="eyebrow">Confirmación</p>
       <h2>¿Nos acompañáis?</h2>
       <p>Confirmad vuestra asistencia y contadnos todo lo que debamos tener en cuenta para que disfrutéis del día tanto como nosotros.</p>
-      <button class="button" type="button" data-open-form>Confirmar asistencia <span aria-hidden="true">↗</span></button>
+      <button class="button" type="button" data-open-form>Confirmar asistencia
+        <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="8 7 17 7 17 16"/></svg>
+      </button>
     </div>
   </div>
 </section>
@@ -475,7 +484,9 @@ input[type="checkbox"]:checked::after{ transform:scale(1); }
   <p>Para quienes además queráis ayudarnos a comenzar esta nueva etapa, os facilitamos nuestro número de cuenta.</p>
   <div class="account-wrap">
     <span class="account" id="accountNumber">ES39 0182 5322 2900 0561 9278</span>
-    <button type="button" class="copy-btn" id="copyAccountBtn">Copiar</button>
+    <button type="button" class="copy-btn" id="copyAccountBtn" aria-label="Copiar número de cuenta" title="Copiar número de cuenta">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="1.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+    </button>
   </div>
 </section>
 
@@ -672,10 +683,10 @@ if (copyAccountBtn) {
       document.execCommand('copy');
       document.body.removeChild(temp);
     }
-    const original = copyAccountBtn.textContent;
-    copyAccountBtn.textContent = 'Copiado ✓';
+    const original = copyAccountBtn.innerHTML;
+    copyAccountBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12 9 17 20 6"/></svg>';
     copyAccountBtn.classList.add('copied');
-    setTimeout(() => { copyAccountBtn.textContent = original; copyAccountBtn.classList.remove('copied'); }, 1800);
+    setTimeout(() => { copyAccountBtn.innerHTML = original; copyAccountBtn.classList.remove('copied'); }, 1800);
   });
 }
 </script>
