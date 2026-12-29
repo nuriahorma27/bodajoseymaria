@@ -65,26 +65,28 @@ img,svg.art{ display:block; width:100%; max-width:100%; }
 .page-backdrop{
   position:fixed; inset:0; z-index:-1; overflow:hidden;
   background-color:var(--paper-2);
+}
+.page-backdrop::before{
+  content:""; position:absolute; inset:0;
+  background-color:var(--paper-2);
   background-image:url("assets/fondo-patio-wide.jpg");
   background-size:cover; background-position:center 35%; background-repeat:no-repeat;
-  background-attachment:fixed;
   background-blend-mode:multiply;
-  filter:saturate(.8) brightness(1.1);
+  filter:saturate(.95) brightness(1.18);
 }
 .page-backdrop::after{
   content:""; position:absolute; inset:0;
   background:radial-gradient(ellipse at 50% 0%, rgba(248,244,233,.2), transparent 55%);
 }
 @media(max-width:760px){
-  .page-backdrop{
+  .page-backdrop::before{
     background-image:url("assets/fondo-patio-tall.jpg");
     background-position:center;
-    background-attachment:scroll;
   }
 }
 .page-shell{
   position:relative; width:calc(100% - 140px); max-width:960px; margin:0 auto;
-  background:rgba(248,244,233,.88); box-shadow:0 25px 90px rgba(0,0,0,.45);
+  background:rgba(248,244,233,.62); box-shadow:0 25px 90px rgba(0,0,0,.45);
   border:1px solid rgba(255,255,255,.12);
   overflow:hidden;
 }
@@ -140,7 +142,7 @@ img,svg.art{ display:block; width:100%; max-width:100%; }
 
 /* ---------- Hero: orla botánica sobre papel ---------- */
 .hero{
-  position:relative; padding:86px 24px 76px; background:rgba(248,244,233,.78);
+  position:relative; padding:86px 24px 76px; background:rgba(248,244,233,.55);
   display:flex; align-items:center; justify-content:center; overflow:hidden; min-height:460px;
 }
 .hero-bg{ position:absolute; inset:0; z-index:0; }
@@ -158,12 +160,13 @@ img,svg.art{ display:block; width:100%; max-width:100%; }
 }
 
 /* ---------- El recorrido del día ---------- */
-.journey{ background:rgba(248,244,233,.82); padding:70px 6%; }
+.journey{ background:rgba(248,244,233,.6); padding:70px 6%; }
 .itinerary-frame{
   max-width:620px; margin:0 auto; background:var(--paper);
   border:1px solid #d9d4c2; box-shadow:0 3px 10px rgba(0,0,0,.08);
 }
 .itinerary-frame img{ width:100%; display:block; }
+@media(max-width:700px){ .journey{ padding:56px 3%; } }
 .journey-cta{ text-align:center; margin-top:36px; }
 .journey-cta a{
   text-decoration:none; font:10px var(--sans); letter-spacing:.14em; text-transform:uppercase;
@@ -178,7 +181,7 @@ img,svg.art{ display:block; width:100%; max-width:100%; }
 .hero-countdown b{ font:300 24px/1.2 var(--clean-sans); color:#3f5c37; }
 
 /* ---------- Galería / recuerdos ---------- */
-.memory-gallery{ padding:0; background:rgba(248,247,241,.82); }
+.memory-gallery{ padding:0; background:rgba(248,247,241,.6); }
 .gallery-heading{ text-align:center; padding:46px 20px 40px; }
 .gallery-heading h2{ font:400 clamp(30px,3.6vw,46px) var(--script); color:var(--forest); }
 .memory-viewport{ overflow:hidden; }
@@ -191,7 +194,7 @@ img,svg.art{ display:block; width:100%; max-width:100%; }
 .gallery-closing{ text-align:center; padding:34px 16px 50px; font:400 clamp(24px,3vw,34px) var(--script); color:var(--forest); }
 
 /* ---------- RSVP ---------- */
-.rsvp-band{ background:rgba(248,244,233,.82); }
+.rsvp-band{ background:rgba(248,244,233,.6); }
 .rsvp{ display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; padding:64px 6%; }
 .rsvp-art{ aspect-ratio:1.15; background:transparent; box-shadow:none; padding:0; }
 .rsvp-photo-grid{ position:relative; display:flex; align-items:center; justify-content:center; width:100%; height:100%; }
@@ -213,29 +216,33 @@ img,svg.art{ display:block; width:100%; max-width:100%; }
 @media(max-width:760px){ .rsvp{ grid-template-columns:1fr; text-align:center; } .rsvp-copy p:not(.eyebrow){ margin-inline:auto; } }
 
 /* ---------- Lista de boda ---------- */
-.wedding-list{ text-align:center; padding:64px 6% 72px; background:rgba(236,226,205,.82); }
+.wedding-list{ text-align:center; padding:64px 6% 72px; background:rgba(236,226,205,.62); }
 .wedding-list h2{ font-family:var(--display); font-size:clamp(28px,3.4vw,38px); }
 .wedding-list p:not(.eyebrow){ max-width:46ch; margin:20px auto; color:var(--ink-soft); }
 .account-wrap{
-  display:inline-flex; align-items:center; gap:14px; margin-top:18px; max-width:100%;
+  display:inline-flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px;
+  margin-top:18px; max-width:100%;
   background:var(--paper); border:1px solid var(--line); padding:14px 16px 14px 22px;
   border-radius:4px; box-shadow:0 3px 10px rgba(0,0,0,.06);
 }
 .wedding-list .account{
-  font-family:var(--clean-sans); font-size:clamp(13px,3.6vw,20px); letter-spacing:.04em;
-  font-weight:500; color:var(--ink); white-space:nowrap; overflow-x:auto;
+  font-family:var(--clean-sans); font-size:clamp(13px,3.4vw,20px); letter-spacing:.03em;
+  font-weight:500; color:var(--ink); white-space:nowrap;
 }
 .copy-btn{
-  flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; background:var(--forest);
+  flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; gap:6px; background:var(--forest);
   color:var(--paper); border:1px solid var(--forest); padding:9px 16px; border-radius:3px;
   font:10px var(--sans); letter-spacing:.1em; text-transform:uppercase; cursor:pointer; transition:background .2s,color .2s;
 }
 .copy-btn:hover{ background:transparent; color:var(--forest); }
 .copy-btn.copied{ background:var(--forest-2); color:var(--paper); border-color:var(--forest-2); }
-@media(max-width:480px){ .account-wrap{ padding:12px 10px 12px 16px; gap:8px; } }
+@media(max-width:480px){
+  .account-wrap{ flex-direction:column; padding:14px 16px; gap:10px; }
+  .copy-btn{ width:100%; }
+}
 
 /* ---------- Preguntas frecuentes ---------- */
-.faq{ padding:64px 6% 72px; background:rgba(248,244,233,.82); text-align:center; }
+.faq{ padding:64px 6% 72px; background:rgba(248,244,233,.6); text-align:center; }
 .faq h2{ font-family:var(--display); font-size:clamp(28px,3.4vw,38px); margin-bottom:38px; }
 .faq-list{ max-width:600px; margin:0 auto; text-align:left; }
 .faq-item{ border-bottom:1px solid var(--line); }
