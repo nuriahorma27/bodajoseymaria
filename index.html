@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#27402a" />
+<meta name="description" content="José y María · 15 de mayo de 2027. Toda la información para celebrar nuestra boda." />
+<title>José & María · Nos casamos</title>
+<script>
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+window.addEventListener('pageshow', () => window.scrollTo({top: 0, left: 0, behavior: 'instant'}));
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Italiana&family=Raleway:wght@200;300;400&family=Pinyon+Script&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+/*
+  Plan de diseño
+  - Paleta: verde salvia + verde bosque sobre papel crema, con dorado suave como acento festivo.
+  - Tipografía: Pinyon Script (monograma/firmas), Italiana (titulares editoriales), Cormorant Garamond
+    (cuerpo elegante), Raleway (titulares ligeros), Jost (etiquetas y UI).
+  - Layout: una "cartulina" de contenido flota sobre un fondo verde fijo a pantalla completa;
+    las secciones aparecen con un fundido suave al hacer scroll, como en la referencia.
+*/
+:root{
+  --paper:#f8f4e9;
+  --paper-2:#ece2cd;
+  --ink:#3d4a33;
+  --ink-soft:#5f6e4f;
+  --ink-faint:#8b9678;
+  --line:#ddd9c2;
+  --sage:#b7c2a8;
+  --sage-light:#dbe2cc;
+  --forest:#8f9a82;
+  --forest-2:#707c5f;
+  --gold:#c08a3e;
+  --script:"Pinyon Script",cursive;
+  --display:"Italiana",Georgia,serif;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --light-sans:"Raleway",Arial,sans-serif;
+  --sans:"Jost",Arial,sans-serif;
+  --clean-sans:"Jost",Arial,sans-serif;
+}
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; scroll-padding-top:70px; }
+body{
+  margin:0; padding:72px 0;
+  background:var(--paper-2);
+  color:var(--ink);
+  font:18px/1.55 var(--serif);
+  -webkit-font-smoothing:antialiased;
+}
+body.modal-open{ overflow:hidden; }
+h1,h2,h3,p,figure{ margin:0; }
+a,button{ color:inherit; }
+button{ font:inherit; cursor:pointer; background:none; border:0; }
+img,svg.art{ display:block; width:100%; max-width:100%; }
+.sr-only{ position:absolute; width:1px; height:1px; clip:rect(0,0,0,0); overflow:hidden; }
+.skip-link{ position:fixed; top:-100px; left:10px; z-index:50; background:var(--paper); padding:10px 16px; border-radius:4px; }
+.skip-link:focus{ top:10px; }
+
+/* ---------- Fondo fijo + cartulina flotante ---------- */
+.page-backdrop{
+  position:fixed; inset:0; z-index:-1;
+  background-color:var(--paper-2);
+  background-image:
+    radial-gradient(ellipse at 18% 8%, rgba(183,194,168,.4), transparent 55%),
+    radial-gradient(ellipse at 85% 95%, rgba(192,138,62,.1), transparent 55%),
+    linear-gradient(rgba(248,244,233,.72),rgba(248,244,233,.72)),
+    url("assets/fondo-patio-wide.jpg");
+  background-size:auto,auto,cover,cover;
+  background-position:center,center,center,center;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+@media(max-width:760px){
+  .page-backdrop{
+    background-image:
+      radial-gradient(ellipse at 18% 8%, rgba(183,194,168,.4), transparent 55%),
+      radial-gradient(ellipse at 85% 95%, rgba(192,138,62,.1), transparent 55%),
+      linear-gradient(rgba(248,244,233,.72),rgba(248,244,233,.72)),
+      url("assets/fondo-patio-tall.jpg");
+    background-attachment:scroll;
+  }
+}
+.page-shell{
+  position:relative; width:calc(100% - 140px); max-width:960px; margin:0 auto;
+  background:var(--paper); box-shadow:0 25px 90px rgba(0,0,0,.45);
+  border:1px solid rgba(255,255,255,.12);
+  overflow:hidden;
+}
+
+/* ---------- Cabecera ---------- */
+.site-header{
+  position:sticky; top:0; z-index:10; height:58px; padding:0 4%;
+  display:flex; align-items:center; justify-content:space-between;
+  background:var(--paper); border-bottom:1px solid var(--line);
+  transition:box-shadow .3s ease;
+}
+.site-header.scrolled{ box-shadow:0 8px 20px rgba(32,51,34,.08); }
+.monogram{ font-family:var(--script); font-size:30px; line-height:1; text-decoration:none; color:var(--forest); }
+.monogram span{ font-size:20px; margin:0 3px; color:var(--gold); }
+#main-nav{ display:flex; gap:26px; }
+#main-nav a{ text-decoration:none; font:400 10px var(--sans); letter-spacing:.14em; text-transform:uppercase; padding:8px 0; border-bottom:1px solid transparent; color:var(--ink-soft); }
+#main-nav a:hover,#main-nav a.active{ border-color:var(--gold); color:var(--ink); }
+.header-date{ font:10px var(--sans); letter-spacing:.1em; color:var(--ink-soft); text-decoration:none; }
+.menu-button{ display:none; width:40px; height:40px; }
+.menu-button span{ display:block; height:1px; width:22px; margin:6px auto; background:var(--forest); }
+
+@media(max-width:760px){
+  .page-shell{ width:calc(100% - 28px); }
+  .header-date{ display:none; }
+  .menu-button{ display:block; }
+  #main-nav{
+    display:none; position:fixed; inset:58px 0 0; height:calc(100svh - 58px);
+    flex-direction:column; align-items:center; justify-content:center; gap:26px;
+    background:var(--paper); z-index:9;
+  }
+  #main-nav.open{ display:flex; }
+  #main-nav a{ font:400 22px var(--serif); text-transform:none; letter-spacing:0; }
+}
+
+/* ---------- Utilidades de aparición al hacer scroll ---------- */
+.reveal{ opacity:1; transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
+.js-motion .reveal{ opacity:0; transform:translateY(26px); }
+.js-motion .reveal.visible{ opacity:1; transform:none; }
+@media(prefers-reduced-motion:reduce){ .js-motion .reveal{ opacity:1; transform:none; } }
+
+.eyebrow{ font:400 11px var(--sans); letter-spacing:.24em; text-transform:uppercase; color:var(--forest-2); margin-bottom:16px; }
+.section{ padding:72px 7%; }
+
+/* ---------- Botanical art (ilustraciones de marcador de posición) ---------- */
+.art-frame{
+  position:relative; border-radius:2px; overflow:hidden; background:var(--paper-2);
+  box-shadow:inset 0 0 0 1px rgba(77,61,41,.35), inset 0 0 0 7px var(--paper), inset 0 0 0 8px rgba(77,61,41,.2);
+  display:flex; align-items:center; justify-content:center;
+}
+.art-frame svg{ width:72%; height:72%; }
+.art-frame img{ width:100%; height:100%; object-fit:cover; display:block; }
+.art-frame.dark{ background:#24331f; box-shadow:inset 0 0 0 1px rgba(255,255,255,.14); }
+
+/* ---------- Hero: orla botánica sobre papel ---------- */
+.hero{
+  position:relative; padding:86px 24px 76px; background:var(--paper);
+  display:flex; align-items:center; justify-content:center; overflow:hidden; min-height:460px;
+}
+.hero-bg{ position:absolute; inset:0; z-index:0; }
+.hero-bg img{ width:100%; height:100%; object-fit:cover; opacity:.24; }
+.hero-heading{
+  position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; gap:18px;
+  opacity:calc(1 - var(--hero-fade,0)); transform:scale(calc(1 - var(--hero-fade,0) * .1));
+}
+.hero-heading .eyebrow{ font-family:var(--clean-sans); color:#3f5c37; font-size:11px; margin-bottom:0; }
+.hero-heading h1{ font:400 clamp(46px,8vw,78px)/1.1 var(--script); letter-spacing:0; white-space:nowrap; color:#263d22; }
+.hero-heading h1 .amp{ font-size:.7em; margin:0 .08em; }
+.hero-announcement{ font:500 22px/1.5 var(--clean-sans); letter-spacing:.14em; text-transform:uppercase; color:#263d22; }
+@media(max-width:700px){
+  .hero{ padding:64px 16px 56px; min-height:400px; }
+}
+
+/* ---------- El recorrido del día ---------- */
+.journey{ background:var(--paper); padding:70px 6%; }
+.itinerary-frame{
+  max-width:620px; margin:0 auto; background:var(--paper);
+  border:1px solid #d9d4c2; box-shadow:0 3px 10px rgba(0,0,0,.08);
+}
+.itinerary-frame img{ width:100%; display:block; }
+.journey-cta{ text-align:center; margin-top:36px; }
+.journey-cta a{
+  text-decoration:none; font:10px var(--sans); letter-spacing:.14em; text-transform:uppercase;
+  border-bottom:1px solid var(--forest); padding-bottom:4px; color:var(--forest);
+}
+
+/* ---------- Cuenta atrás (integrada en el hero) ---------- */
+.hero-countdown{ display:flex; justify-content:center; gap:14px; align-items:flex-start; margin-top:8px; }
+.hero-countdown div{ display:grid; min-width:52px; }
+.hero-countdown strong{ font:300 clamp(18px,2.2vw,22px)/1.2 var(--clean-sans); font-variant-numeric:tabular-nums; color:#3f5c37; }
+.hero-countdown span{ font:11px/1.4 var(--clean-sans); letter-spacing:.08em; text-transform:uppercase; margin-top:6px; color:#3f5c37; }
+.hero-countdown b{ font:300 24px/1.2 var(--clean-sans); color:#3f5c37; }
+
+/* ---------- Galería / recuerdos ---------- */
+.memory-gallery{ padding:0; background:#f8f7f1; }
+.gallery-heading{ text-align:center; padding:46px 20px 40px; }
+.gallery-heading h2{ font:400 clamp(30px,3.6vw,46px) var(--script); color:var(--forest); }
+.memory-viewport{ overflow:hidden; }
+.memory-track{ display:flex; width:max-content; animation:marquee 34s linear infinite; }
+.memory-track:hover{ animation-play-state:paused; }
+@keyframes marquee{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+@media(prefers-reduced-motion:reduce){ .memory-track{ animation:none; } }
+.memory-slide{ flex:0 0 auto; padding:0 6px; }
+.memory-slide .art-frame{ aspect-ratio:.78; }
+.gallery-closing{ text-align:center; padding:34px 16px 50px; font:400 clamp(24px,3vw,34px) var(--script); color:var(--forest); }
+
+/* ---------- RSVP ---------- */
+.rsvp-band{ background:var(--paper); }
+.rsvp{ display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; padding:64px 6%; }
+.rsvp-art{ aspect-ratio:1.15; background:transparent; box-shadow:none; padding:0; }
+.rsvp-photo-grid{ position:relative; display:flex; align-items:center; justify-content:center; width:100%; height:100%; }
+.rsvp-photo-grid img{
+  width:44%; max-width:200px; height:auto; aspect-ratio:181/235; object-fit:cover; display:block;
+  background:#fdfbf6; padding:10px 10px 26px; box-shadow:0 16px 34px rgba(31,26,16,.3);
+}
+.rsvp-photo-grid img:first-child{ transform:rotate(-7deg) translate(14px,8px); z-index:1; }
+.rsvp-photo-grid img:last-child{ transform:rotate(6deg) translate(-14px,-6px); z-index:2; }
+.rsvp-copy p:not(.eyebrow){ margin:22px 0 28px; color:var(--ink-soft); max-width:40ch; }
+.rsvp-copy h2{ font-family:var(--display); font-size:clamp(30px,3.6vw,42px); }
+.button{
+  display:inline-flex; align-items:center; gap:16px; background:var(--forest); color:var(--paper);
+  border:1px solid var(--forest); padding:14px 24px; font:10px var(--sans); letter-spacing:.14em; text-transform:uppercase;
+  text-decoration:none; transition:background .2s,color .2s;
+}
+.button:hover{ background:transparent; color:var(--forest); }
+.button.ghost{ background:transparent; color:var(--ink); border-color:var(--line); }
+@media(max-width:760px){ .rsvp{ grid-template-columns:1fr; text-align:center; } .rsvp-copy p:not(.eyebrow){ margin-inline:auto; } }
+
+/* ---------- Lista de boda ---------- */
+.wedding-list{ text-align:center; padding:64px 6% 72px; background:var(--paper-2); }
+.wedding-list h2{ font-family:var(--display); font-size:clamp(28px,3.4vw,38px); }
+.wedding-list p:not(.eyebrow){ max-width:46ch; margin:20px auto; color:var(--ink-soft); }
+.wedding-list .account{
+  display:inline-block; margin-top:18px; font-family:var(--clean-sans); font-size:clamp(18px,2.4vw,24px);
+  letter-spacing:.06em; font-weight:500; color:var(--ink); background:var(--paper);
+  border:1px solid var(--line); padding:16px 30px; border-radius:4px; box-shadow:0 3px 10px rgba(0,0,0,.06);
+}
+
+/* ---------- Preguntas frecuentes ---------- */
+.faq{ padding:64px 6% 72px; background:var(--paper); text-align:center; }
+.faq h2{ font-family:var(--display); font-size:clamp(28px,3.4vw,38px); margin-bottom:38px; }
+.faq-list{ max-width:600px; margin:0 auto; text-align:left; }
+.faq-item{ border-bottom:1px solid var(--line); }
+.faq-item:first-child{ border-top:1px solid var(--line); }
+.faq-item summary{
+  list-style:none; cursor:pointer; padding:20px 30px 20px 0; position:relative;
+  font:400 16px var(--serif); color:var(--ink); line-height:1.4;
+}
+.faq-item summary::-webkit-details-marker{ display:none; }
+.faq-item summary::after{
+  content:"+"; position:absolute; right:4px; top:18px; font:18px var(--sans); color:var(--forest);
+  transition:transform .2s ease;
+}
+.faq-item[open] summary::after{ content:"\2212"; }
+.faq-item summary:focus-visible{ outline:1px solid var(--gold); outline-offset:3px; }
+.faq-item p{ margin:0 0 22px; max-width:52ch; color:var(--ink-soft); font-size:15px; line-height:1.6; }
+
+/* ---------- Pie ---------- */
+footer{ display:flex; justify-content:space-between; align-items:center; gap:16px; padding:30px 6%; border-top:1px solid var(--line); background:var(--paper); }
+.footer-names{ font:30px var(--script); text-decoration:none; color:var(--forest); }
+.text-link{ font:10px var(--sans); letter-spacing:.1em; text-transform:uppercase; text-decoration:none; border-bottom:1px solid currentColor; padding-bottom:4px; color:var(--ink-soft); }
+@media(max-width:600px){ footer{ flex-direction:column; text-align:center; } }
+
+/* ---------- Modal de confirmación ---------- */
+dialog.form-modal{
+  width:min(640px, calc(100% - 28px)); max-height:calc(100svh - 28px); overflow-y:auto;
+  padding:0; border:1px solid var(--line); background:var(--paper); color:var(--ink); border-radius:2px;
+}
+dialog.form-modal::backdrop{ background:rgba(20,28,20,.55); backdrop-filter:blur(4px); }
+.form-modal-inner{ position:relative; padding:clamp(28px,5vw,48px); }
+.form-close{ position:absolute; top:12px; right:14px; width:40px; height:40px; font-size:1.6rem; color:var(--ink-soft); }
+.form-modal h2{ font-family:var(--display); font-size:clamp(28px,5vw,36px); margin-bottom:22px; }
+.form-progress{ display:flex; gap:8px; margin-bottom:24px; }
+.form-progress span{
+  flex:1; padding-top:9px; border-top:1px solid var(--line); font:300 10px var(--sans); letter-spacing:.16em;
+  text-transform:uppercase; color:var(--ink-faint); transition:border-color .3s,color .3s;
+}
+.form-progress span.active{ border-color:var(--gold); color:var(--ink); }
+.form-step{ display:none; gap:18px; }
+.form-step.active{ display:grid; animation:fadein .35s ease; }
+@keyframes fadein{ from{opacity:0;} to{opacity:1;} }
+.name-fields{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.form-field{ display:grid; gap:6px; }
+.form-field span,legend{ font:300 11px var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft); }
+input[type="text"],textarea{
+  width:100%; background:transparent; border:0; border-bottom:1px solid var(--line); padding:8px 0;
+  font:inherit; font-size:1.05rem; color:var(--ink); border-radius:0; resize:vertical;
+}
+input[type="text"]:focus,textarea:focus{ outline:none; border-color:var(--gold); }
+fieldset{ border:0; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:8px 24px; }
+fieldset label{ display:inline-flex; align-items:center; gap:8px; font-size:1rem; cursor:pointer; }
+input[type="radio"]{ appearance:none; width:16px; height:16px; border:1px solid var(--ink-soft); border-radius:50%; margin:0; display:grid; place-items:center; }
+input[type="radio"]::after{ content:""; width:8px; height:8px; border-radius:50%; background:var(--gold); transform:scale(0); transition:transform .2s; }
+input[type="radio"]:checked::after{ transform:scale(1); }
+input[type="checkbox"]{ appearance:none; width:16px; height:16px; border:1px solid var(--ink-soft); border-radius:2px; margin:0; display:grid; place-items:center; }
+input[type="checkbox"]::after{ content:""; width:8px; height:8px; background:var(--gold); transform:scale(0); transition:transform .2s; }
+input[type="checkbox"]:checked::after{ transform:scale(1); }
+[hidden]{ display:none !important; }
+.step-actions{ display:flex; justify-content:flex-end; gap:12px; margin-top:4px; }
+.form-success{ text-align:center; padding:20px 0; }
+.form-success h3{ font-family:var(--display); font-size:2.2rem; margin-bottom:10px; }
+.form-success p{ color:var(--ink-soft); }
+@media(max-width:600px){ .name-fields{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="page-backdrop" aria-hidden="true"></div>
+<div class="page-shell">
+<a class="skip-link" href="#inicio">Saltar al contenido</a>
+
+<header class="site-header">
+  <a class="monogram" href="#inicio" aria-label="José y María, inicio">J<span>&amp;</span>M</a>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav">
+    <span></span><span></span><span class="sr-only">Abrir menú</span>
+  </button>
+  <nav id="main-nav" aria-label="Navegación principal">
+    <a href="#inicio">Inicio</a>
+    <a href="#itinerario">Itinerario</a>
+    <a href="#formulario">Asistencia</a>
+    <a href="#lista-boda">Lista de boda</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+  <a class="header-date" href="#itinerario">15.05.2027</a>
+</header>
+
+<main>
+
+<!-- HERO: nombres, fecha y hora sobre la foto de la basílica en transparencia -->
+<section class="hero" id="inicio">
+  <div class="hero-bg" aria-hidden="true">
+    <img src="assets/basilica.jpg" alt="" />
+  </div>
+  <div class="hero-heading" id="heroHeading">
+    <p class="eyebrow">Nos casamos</p>
+    <h1>José<span class="amp">&amp;</span>María</h1>
+    <p class="hero-announcement">15.05.2027 · 11:45 h</p>
+    <div class="hero-countdown" role="timer" aria-label="Tiempo restante hasta la boda, a las 11:45">
+      <div><strong data-count="days">—</strong><span>Días</span></div><b aria-hidden="true">:</b>
+      <div><strong data-count="hours">—</strong><span>Horas</span></div><b aria-hidden="true">:</b>
+      <div><strong data-count="minutes">—</strong><span>Minutos</span></div><b aria-hidden="true">:</b>
+      <div><strong data-count="seconds">—</strong><span>Segundos</span></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- DÓNDE: recorrido del día -->
+<section class="journey" id="itinerario" aria-label="Recorrido de la boda">
+  <div class="itinerary-frame">
+    <img src="assets/itinerario.png" alt="Itinerario ilustrado: ceremonia en la Basílica de Jesús de Medinaceli (Madrid), trayecto por la A-6 pasando por Torrelodones, y celebración en la Finca El Pendolero" />
+  </div>
+  <p class="journey-cta"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Finca+El+Pendolero" target="_blank" rel="noopener">Cómo llegar ↗</a></p>
+</section>
+
+<!-- GALERÍA: cada art-frame se sustituye por una foto real cuando lleguen -->
+<section class="memory-gallery" aria-labelledby="gallery-title">
+  <div class="gallery-heading reveal"><h2 id="gallery-title">Celebraremos todo lo vivido.</h2></div>
+  <div class="memory-viewport">
+    <div class="memory-track" id="memoryTrack">
+      <figure class="memory-slide"><div class="art-frame"><img src="assets/botanica-1.jpg" alt="Ilustración botánica, lámina vintage" /></div></figure>
+      <figure class="memory-slide"><div class="art-frame"><img src="assets/botanica-2.jpg" alt="Ilustración botánica, lámina vintage" /></div></figure>
+      <figure class="memory-slide"><div class="art-frame"><img src="assets/botanica-3.jpg" alt="Ilustración botánica, lámina vintage" /></div></figure>
+      <figure class="memory-slide"><div class="art-frame"><img src="assets/botanica-4.jpg" alt="Ilustración botánica, lámina vintage" /></div></figure>
+      <figure class="memory-slide"><div class="art-frame"><img src="assets/botanica-5.jpg" alt="Ilustración botánica, lámina vintage" /></div></figure>
+      <figure class="memory-slide"><div class="art-frame"><img src="assets/botanica-6.jpg" alt="Ilustración botánica, lámina vintage" /></div></figure>
+      <figure class="memory-slide" aria-hidden="true"><div class="art-frame"><img src="assets/botanica-1.jpg" alt="" /></div></figure>
+      <figure class="memory-slide" aria-hidden="true"><div class="art-frame"><img src="assets/botanica-2.jpg" alt="" /></div></figure>
+      <figure class="memory-slide" aria-hidden="true"><div class="art-frame"><img src="assets/botanica-3.jpg" alt="" /></div></figure>
+      <figure class="memory-slide" aria-hidden="true"><div class="art-frame"><img src="assets/botanica-4.jpg" alt="" /></div></figure>
+      <figure class="memory-slide" aria-hidden="true"><div class="art-frame"><img src="assets/botanica-5.jpg" alt="" /></div></figure>
+      <figure class="memory-slide" aria-hidden="true"><div class="art-frame"><img src="assets/botanica-6.jpg" alt="" /></div></figure>
+    </div>
+  </div>
+  <p class="gallery-closing">y brindaremos por lo que está por llegar.</p>
+</section>
+
+<!-- RSVP -->
+<section class="rsvp-band" id="formulario">
+  <div class="rsvp">
+    <div class="art-frame rsvp-art">
+      <div class="rsvp-photo-grid">
+        <img src="assets/pareja-1.jpg" alt="José y María juntos al atardecer" />
+        <img src="assets/pareja-3.jpg" alt="José y María juntos al atardecer" />
+      </div>
+    </div>
+    <div class="rsvp-copy">
+      <p class="eyebrow">Confirmación</p>
+      <h2>¿Nos acompañáis?</h2>
+      <p>Confirmad vuestra asistencia y contadnos todo lo que debamos tener en cuenta para que disfrutéis del día tanto como nosotros.</p>
+      <button class="button" type="button" data-open-form>Confirmar asistencia <span aria-hidden="true">↗</span></button>
+    </div>
+  </div>
+</section>
+
+<dialog class="form-modal" id="form-modal" aria-labelledby="form-modal-title">
+  <div class="form-modal-inner">
+    <button class="form-close" type="button" data-close-form aria-label="Cerrar formulario">&times;</button>
+    <p class="eyebrow">Confirmación de asistencia</p>
+    <h2 id="form-modal-title">¿Nos acompañáis?</h2>
+    <form class="wedding-form" id="weddingForm">
+      <p class="sr-only"><label>No rellenes este campo: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+      <div class="form-progress"><span class="active" data-dot="0">Datos personales</span><span data-dot="1">Alergias</span></div>
+
+      <section class="form-step active" data-step="0">
+        <div class="name-fields">
+          <label class="form-field"><span>Nombre</span><input type="text" name="nombre" autocomplete="given-name" required /></label>
+          <label class="form-field"><span>Apellidos</span><input type="text" name="apellidos" autocomplete="family-name" required /></label>
+        </div>
+        <label class="form-field"><span>Dirección</span><input type="text" name="direccion" autocomplete="street-address" /></label>
+        <fieldset><legend>¿Vas a asistir?</legend>
+          <label><input type="radio" name="asistencia" value="Sí" checked /> Sí</label>
+          <label><input type="radio" name="asistencia" value="No" /> No</label>
+        </fieldset>
+        <fieldset id="companionQuestion"><legend>¿Vienes con acompañante?</legend>
+          <label><input type="radio" name="acompanante" value="Sí" id="acompSi" /> Sí</label>
+          <label><input type="radio" name="acompanante" value="No" id="acompNo" checked /> No</label>
+        </fieldset>
+        <div class="name-fields" id="companionFields" hidden>
+          <label class="form-field"><span>Nombre del acompañante</span><input type="text" name="nombre-acompanante" autocomplete="off" /></label>
+          <label class="form-field"><span>Apellidos del acompañante</span><input type="text" name="apellidos-acompanante" autocomplete="off" /></label>
+        </div>
+        <fieldset><legend>Autobús</legend>
+          <label><input type="checkbox" name="bus-ida" value="Sí" /> Bus de ida</label>
+          <label><input type="checkbox" name="bus-vuelta" value="Sí" /> Bus de vuelta a las 12h</label>
+        </fieldset>
+        <div class="step-actions"><button class="button" type="button" data-next>Continuar</button></div>
+      </section>
+
+      <section class="form-step" data-step="1">
+        <label class="form-field"><span>Tus alergias o intolerancias</span><textarea name="alergias" rows="2" placeholder="Si no tienes, déjalo en blanco"></textarea></label>
+        <div id="companionAllergies" hidden><label class="form-field"><span>Alergias del acompañante</span><textarea name="alergias-acompanante" rows="2" placeholder="Si no tiene, déjalo en blanco"></textarea></label></div>
+        <div class="step-actions">
+          <button class="button ghost" type="button" data-back>Volver</button>
+          <button class="button" type="submit">Enviar confirmación</button>
+        </div>
+      </section>
+    </form>
+    <div class="form-success" id="formSuccess" hidden>
+      <h3>¡Gracias!</h3>
+      <p>Hemos recibido tu confirmación.</p>
+    </div>
+  </div>
+</dialog>
+
+<!-- LISTA DE BODA -->
+<section class="wedding-list" id="lista-boda">
+  <p class="eyebrow">EL MEJOR REGALO ES VUESTRA ASISTENCIA</p>
+  <h2>Gracias</h2>
+  <p>Para quienes además queráis ayudarnos a comenzar esta nueva etapa, os facilitamos nuestro número de cuenta.</p>
+  <span class="account">ES39 0182 5322 2900 0561 9278</span>
+</section>
+
+<!-- PREGUNTAS FRECUENTES -->
+<section class="faq" id="preguntas" aria-label="Preguntas frecuentes">
+  <p class="eyebrow">Antes de venir</p>
+  <h2>Preguntas frecuentes</h2>
+  <div class="faq-list">
+    <details class="faq-item">
+      <summary>¿Hay dress code?</summary>
+      <p>Etiqueta formal. Evitad el blanco, el crudo y los estampados florales muy llamativos para dejarle el protagonismo a María.</p>
+    </details>
+    <details class="faq-item">
+      <summary>¿Puedo llevar niños?</summary>
+      <p>Claro que sí, son bienvenidos. Avisadnos en el formulario de confirmación para organizar bien las mesas.</p>
+    </details>
+    <details class="faq-item">
+      <summary>¿Habrá transporte hasta la Finca El Pendolero?</summary>
+      <p>Estamos organizando un autobús desde Madrid. En cuanto cerremos los horarios y el punto de salida, os lo contamos aquí y por el grupo de WhatsApp.</p>
+    </details>
+    <details class="faq-item">
+      <summary>¿Puedo alojarme cerca?</summary>
+      <p>Sí, estamos recopilando alojamientos recomendados en Torrelodones y alrededores. Pronto añadiremos aquí nuestras propuestas.</p>
+    </details>
+    <details class="faq-item">
+      <summary>¿Hasta cuándo puedo confirmar mi asistencia?</summary>
+      <p>Agradeceríamos tener vuestra respuesta un mes antes de la boda como muy tarde, para poder cerrar los detalles con el catering y la organización.</p>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <a class="footer-names" href="#inicio">José &amp; María</a>
+  <a class="text-link" href="#inicio">Volver arriba ↑</a>
+</footer>
+</div>
+
+
+<script>
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-motion');
+
+/* Cabecera y menú móvil */
+const header = document.querySelector('.site-header');
+const nav = document.querySelector('#main-nav');
+const menuBtn = document.querySelector('.menu-button');
+menuBtn.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  document.body.classList.toggle('modal-open', open);
+});
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  nav.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded', 'false');
+  document.body.classList.remove('modal-open');
+}));
+const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 30);
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+/* El título de la portada se desvanece al bajar */
+const heroHeading = document.getElementById('heroHeading');
+const heroFrame = document.querySelector('.hero');
+if (heroHeading && heroFrame && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let ticking = false;
+  const updateFade = () => {
+    ticking = false;
+    const h = heroFrame.offsetHeight || 1;
+    const progress = Math.min(1, Math.max(0, -heroFrame.getBoundingClientRect().top / h));
+    heroHeading.style.setProperty('--hero-fade', progress.toFixed(3));
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(updateFade); } }, {passive:true});
+  updateFade();
+}
+
+/* Aparición suave al hacer scroll */
+const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+  if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); }
+}), {threshold:.14});
+requestAnimationFrame(() => requestAnimationFrame(() => {
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+}));
+
+/* Carrusel de recuerdos: ancho real de cada marcador */
+const memoryViewport = document.querySelector('.memory-viewport');
+const memoryTrack = document.getElementById('memoryTrack');
+const memorySlides = [...document.querySelectorAll('.memory-slide')];
+if (memoryViewport && memoryTrack && memorySlides.length) {
+  const setSizes = () => {
+    const vw = memoryViewport.offsetWidth;
+    const per = window.innerWidth <= 700 ? vw * .62 : vw / 4.2;
+    memorySlides.forEach(el => { el.style.width = `${per}px`; });
+    memoryTrack.style.width = `${per * memorySlides.length}px`;
+  };
+  setSizes();
+  window.addEventListener('resize', setSizes);
+}
+
+/* Resalta el enlace de navegación de la sección visible */
+const navLinks = [...document.querySelectorAll('#main-nav a[href^="#"]')];
+const sectionObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+  if (!entry.isIntersecting) return;
+  navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
+}), {rootMargin:'-30% 0px -60% 0px', threshold:0});
+navLinks.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean).forEach(s => sectionObserver.observe(s));
+
+/* Cuenta atrás hasta el 15 de mayo de 2027, 11:45 (hora de Madrid) */
+const countdownFields = [...document.querySelectorAll('[data-count]')];
+if (countdownFields.length) {
+  const target = new Date('2027-05-15T11:45:00+02:00').getTime();
+  const tick = () => {
+    const remaining = Math.max(0, Math.floor((target - Date.now()) / 1000));
+    const v = { days: Math.floor(remaining/86400), hours: Math.floor(remaining/3600)%24, minutes: Math.floor(remaining/60)%60, seconds: remaining%60 };
+    countdownFields.forEach(f => { f.textContent = String(v[f.dataset.count]).padStart(2,'0'); });
+  };
+  tick(); setInterval(tick, 1000);
+}
+
+/* Formulario de confirmación */
+const companionFields = document.getElementById('companionFields');
+const companionAllergies = document.getElementById('companionAllergies');
+const companionQuestion = document.getElementById('companionQuestion');
+document.querySelectorAll('input[name="asistencia"]').forEach(input => input.addEventListener('change', () => {
+  const attending = input.value === 'Sí';
+  companionQuestion.hidden = !attending;
+  companionQuestion.querySelectorAll('input[name="acompanante"]').forEach(f => { f.required = attending; if (!attending) f.checked = false; });
+  if (!attending) { companionFields.hidden = true; companionAllergies.hidden = true; }
+}));
+document.querySelectorAll('input[name="acompanante"]').forEach(input => input.addEventListener('change', () => {
+  const withCompanion = input.value === 'Sí';
+  companionFields.hidden = !withCompanion;
+  companionAllergies.hidden = !withCompanion;
+}));
+
+const formSteps = [...document.querySelectorAll('.form-step')];
+const dots = [...document.querySelectorAll('.form-progress span')];
+let currentStep = 0;
+function showStep(i) {
+  currentStep = i;
+  formSteps.forEach((s, idx) => s.classList.toggle('active', idx === i));
+  dots.forEach((d, idx) => d.classList.toggle('active', idx <= i));
+}
+document.querySelector('[data-next]').addEventListener('click', () => {
+  const fields = [...formSteps[0].querySelectorAll('input,textarea')].filter(f => !f.disabled && !f.closest('[hidden]'));
+  if (!fields.every(f => f.reportValidity())) return;
+  showStep(1);
+});
+document.querySelector('[data-back]').addEventListener('click', () => showStep(0));
+
+const formModal = document.getElementById('form-modal');
+const weddingForm = document.getElementById('weddingForm');
+const formSuccess = document.getElementById('formSuccess');
+document.querySelector('[data-open-form]').addEventListener('click', () => {
+  showStep(0);
+  weddingForm.hidden = false;
+  formSuccess.hidden = true;
+  weddingForm.reset();
+  companionFields.hidden = true;
+  companionAllergies.hidden = true;
+  formModal.showModal();
+  document.body.classList.add('modal-open');
+});
+document.querySelector('[data-close-form]').addEventListener('click', () => formModal.close());
+formModal.addEventListener('click', e => { if (e.target === formModal) formModal.close(); });
+formModal.addEventListener('close', () => document.body.classList.remove('modal-open'));
+
+weddingForm.addEventListener('submit', e => {
+  e.preventDefault();
+  if (weddingForm.querySelector('[name="bot-field"]').value) return; // honeypot
+  weddingForm.hidden = true;
+  formSuccess.hidden = false;
+});
+</script>
+</body>
+</html>
