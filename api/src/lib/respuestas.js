@@ -28,6 +28,8 @@ const formatDate = value => new Intl.DateTimeFormat('es-ES', {
 // Prefijo de las tablas, para no mezclar datos si la cuenta de Storage se comparte con otra web.
 export const tableName = base => `${(process.env.TABLE_PREFIX ?? 'jm').replace(/[^A-Za-z0-9]/g, '')}${base}`;
 
+export const storageConfigured = () => !!process.env.STORAGE_CONNECTION_STRING;
+
 function table() {
   const connection = process.env.STORAGE_CONNECTION_STRING;
   if (!connection) throw new Error('Falta STORAGE_CONNECTION_STRING.');
@@ -57,6 +59,7 @@ export function toRow(data, createdAt) {
 }
 
 export async function fetchRows() {
+  if (!storageConfigured()) return []; // sin Storage configurado el panel abre vacío
   const client = table();
   const entities = [];
   try {

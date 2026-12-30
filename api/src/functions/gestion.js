@@ -22,7 +22,7 @@ app.http('gestion', {
       return { jsonBody: { rev: result.rev } };
     } catch (error) {
       context.error(error);
-      return { status: error.status || 500, jsonBody: { error: error.status === 413 ? 'Hay demasiados datos en esta sección.' : 'No se ha podido guardar.' } };
+      return { status: error.status || 500, jsonBody: { error: error.status === 413 ? 'Hay demasiados datos en esta sección.' : error.status === 503 ? 'Falta configurar Azure Storage: los cambios todavía no se guardan.' : 'No se ha podido guardar.' } };
     }
   }
 });

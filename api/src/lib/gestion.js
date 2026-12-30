@@ -1,5 +1,5 @@
 import { TableClient } from '@azure/data-tables';
-import { tableName } from './respuestas.js';
+import { storageConfigured, tableName } from './respuestas.js';
 
 // Secciones de la zona privada (invitados, mesas, presupuesto, proveedores, tareas).
 // Cada sección es un documento JSON. Se guarda troceado en la tabla "gestion"
@@ -25,6 +25,7 @@ async function listChunks(client, seccion) {
 }
 
 export async function readSeccion(seccion) {
+  if (!storageConfigured()) return { rev: 0, data: null };
   const rows = await listChunks(table(), seccion);
   if (!rows.length) return { rev: 0, data: null };
   return { rev: Number(rows[0].rev) || 0, data: JSON.parse(rows.map(r => r.json).join('')) };
@@ -32,6 +33,7 @@ export async function readSeccion(seccion) {
 
 // Escritura con control de versión: si otra persona guardó antes, devuelve conflicto.
 export async function writeSeccion(seccion, data, baseRev) {
+  if (!storageConfigured()) throw Object.assign(new Error('Sin Storage.'), { status: 503 });
   const client = table();
   await client.createTable().catch(error => { if (error.statusCode !== 409) throw error; });
   const text = JSON.stringify(data);
