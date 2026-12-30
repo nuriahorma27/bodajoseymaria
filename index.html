@@ -204,8 +204,8 @@ img,svg.art{ display:block; width:100%; max-width:100%; }
 .gallery-heading h2{ font:400 clamp(34px,4vw,50px) var(--script); color:#2c3a23; }
 .memory-viewport{ overflow:hidden; }
 .memory-track{ display:flex; width:max-content; animation:marquee 34s linear infinite; }
-@keyframes marquee{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
 @media(hover:hover){ .memory-track:hover{ animation-play-state:paused; } }
+@keyframes marquee{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
 @media(prefers-reduced-motion:reduce){ .memory-track{ animation:none; } }
 .memory-slide{ flex:0 0 auto; padding:0 6px; }
 .memory-slide .art-frame{ aspect-ratio:.72; }
@@ -443,12 +443,28 @@ dialog:focus,dialog:focus-visible{ outline:none; }
   <div class="gallery-heading reveal"><h2 id="gallery-title">Celebraremos todo lo vivido.</h2></div>
   <div class="memory-viewport">
     <div class="memory-track" id="memoryTrack">
-      <figure class="memory-slide"><div class="art-frame"><img src="assets/carrusel-foto.jpg" alt="José y María enseñando el anillo de compromiso" /></div></figure>
-      <figure class="memory-slide" aria-hidden="true"><div class="art-frame"><img src="assets/carrusel-foto.jpg" alt="" /></div></figure>
-      <figure class="memory-slide" aria-hidden="true"><div class="art-frame"><img src="assets/carrusel-foto.jpg" alt="" /></div></figure>
-      <figure class="memory-slide" aria-hidden="true"><div class="art-frame"><img src="assets/carrusel-foto.jpg" alt="" /></div></figure>
-      <figure class="memory-slide" aria-hidden="true"><div class="art-frame"><img src="assets/carrusel-foto.jpg" alt="" /></div></figure>
-      <figure class="memory-slide" aria-hidden="true"><div class="art-frame"><img src="assets/carrusel-foto.jpg" alt="" /></div></figure>
+      <figure class="memory-slide"><div class="art-frame"><img src="assets/carrusel-01.jpg" alt="Foto de José y María" style="object-position:62% 50%" loading="lazy" /></div></figure>
+      <figure class="memory-slide"><div class="art-frame"><img src="assets/carrusel-07.jpg" alt="Foto de José y María" loading="lazy" /></div></figure>
+      <figure class="memory-slide"><div class="art-frame"><img src="assets/carrusel-03.jpg" alt="Foto de José y María" loading="lazy" /></div></figure>
+      <figure class="memory-slide"><div class="art-frame"><img src="assets/carrusel-02.jpg" alt="Foto de José y María" loading="lazy" /></div></figure>
+      <figure class="memory-slide"><div class="art-frame"><img src="assets/carrusel-09.jpg" alt="Foto de José y María" loading="lazy" /></div></figure>
+      <figure class="memory-slide"><div class="art-frame"><img src="assets/carrusel-10.jpg" alt="Foto de José y María" style="object-position:62% 50%" loading="lazy" /></div></figure>
+      <figure class="memory-slide"><div class="art-frame"><img src="assets/carrusel-06.jpg" alt="Foto de José y María" loading="lazy" /></div></figure>
+      <figure class="memory-slide"><div class="art-frame"><img src="assets/carrusel-11.jpg" alt="Foto de José y María" loading="lazy" /></div></figure>
+      <figure class="memory-slide"><div class="art-frame"><img src="assets/carrusel-05.jpg" alt="Foto de José y María" style="object-position:50% 0%" loading="lazy" /></div></figure>
+      <figure class="memory-slide"><div class="art-frame"><img src="assets/carrusel-04.jpg" alt="Foto de José y María" loading="lazy" /></div></figure>
+      <figure class="memory-slide"><div class="art-frame"><img src="assets/carrusel-08.jpg" alt="Foto de José y María" loading="lazy" /></div></figure>
+      <figure class="memory-slide" aria-hidden="true"><div class="art-frame"><img src="assets/carrusel-01.jpg" alt="" style="object-position:62% 50%" loading="lazy" /></div></figure>
+      <figure class="memory-slide" aria-hidden="true"><div class="art-frame"><img src="assets/carrusel-07.jpg" alt="" loading="lazy" /></div></figure>
+      <figure class="memory-slide" aria-hidden="true"><div class="art-frame"><img src="assets/carrusel-03.jpg" alt="" loading="lazy" /></div></figure>
+      <figure class="memory-slide" aria-hidden="true"><div class="art-frame"><img src="assets/carrusel-02.jpg" alt="" loading="lazy" /></div></figure>
+      <figure class="memory-slide" aria-hidden="true"><div class="art-frame"><img src="assets/carrusel-09.jpg" alt="" loading="lazy" /></div></figure>
+      <figure class="memory-slide" aria-hidden="true"><div class="art-frame"><img src="assets/carrusel-10.jpg" alt="" style="object-position:62% 50%" loading="lazy" /></div></figure>
+      <figure class="memory-slide" aria-hidden="true"><div class="art-frame"><img src="assets/carrusel-06.jpg" alt="" loading="lazy" /></div></figure>
+      <figure class="memory-slide" aria-hidden="true"><div class="art-frame"><img src="assets/carrusel-11.jpg" alt="" loading="lazy" /></div></figure>
+      <figure class="memory-slide" aria-hidden="true"><div class="art-frame"><img src="assets/carrusel-05.jpg" alt="" style="object-position:50% 0%" loading="lazy" /></div></figure>
+      <figure class="memory-slide" aria-hidden="true"><div class="art-frame"><img src="assets/carrusel-04.jpg" alt="" loading="lazy" /></div></figure>
+      <figure class="memory-slide" aria-hidden="true"><div class="art-frame"><img src="assets/carrusel-08.jpg" alt="" loading="lazy" /></div></figure>
     </div>
   </div>
   <p class="gallery-closing">y brindaremos por lo que está por llegar.</p>
