@@ -506,7 +506,7 @@
     const wb = new E.Workbook(), ws = wb.addWorksheet('Alergias', { views: [{ state: 'frozen', ySplit: 5 }], pageSetup: { fitToPage: true, fitToWidth: 1, orientation: 'portrait' } });
     const heads = ['Mesa', 'Invitado', 'Grupo', 'Alergia / intolerancia'], TINTA = 'FF536048', LINEA = 'FFD9D2BE', thin = { style: 'thin', color: { argb: LINEA } }, borde = { top: thin, left: thin, bottom: thin, right: thin };
     ws.columns = [{ width: 22 }, { width: 32 }, { width: 22 }, { width: 46 }];
-    ws.mergeCells('A1:D1'); Object.assign(ws.getCell('A1'), { value: 'Boda José y María' }); ws.getCell('A1').font = { name: 'Georgia', size: 20, bold: true, color: { argb: 'FFB28A51' } }; ws.getRow(1).height = 30;
+    ws.mergeCells('A1:D1'); Object.assign(ws.getCell('A1'), { value: 'Boda María y José' }); ws.getCell('A1').font = { name: 'Georgia', size: 20, bold: true, color: { argb: 'FFB28A51' } }; ws.getRow(1).height = 30;
     ws.mergeCells('A2:D2'); ws.getCell('A2').value = 'Listado de alergias e intolerancias'; ws.getCell('A2').font = { size: 14, bold: true, color: { argb: TINTA } };
     ws.mergeCells('A3:D3'); ws.getCell('A3').value = 'Sábado, 15 de mayo de 2027'; ws.getCell('A3').font = { size: 10, color: { argb: 'FF7A736A' } };
     const head = ws.getRow(5); head.values = heads; head.font = { bold: true, color: { argb: 'FFFFFFFF' } }; head.height = 20;

@@ -177,7 +177,7 @@ export async function sendEmail({ subject, html, attachments }) {
     method: 'POST',
     headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from: process.env.EMAIL_FROM || 'Boda José y María <onboarding@resend.dev>',
+      from: process.env.EMAIL_FROM || 'Boda María y José <onboarding@resend.dev>',
       to: to.split(',').map(e => e.trim()),
       subject,
       html,
