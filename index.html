@@ -203,10 +203,7 @@ img,svg.art{ display:block; width:100%; max-width:100%; }
 
 /* ---------- RSVP ---------- */
 .rsvp-band{ background:rgba(248,244,233,.92); }
-.rsvp{ display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; padding:64px 6%; }
-.rsvp-art{ background:transparent; box-shadow:none; padding:0; overflow:visible; }
-.art-frame .rsvp-strip{ width:auto; max-width:100%; height:auto; max-height:520px; object-fit:contain; margin:0 auto; box-shadow:0 14px 34px rgba(31,26,16,.3); }
-.rsvp-art{ display:flex; justify-content:center; }
+.rsvp{ display:block; text-align:center; padding:64px 6%; }
 .rsvp-photo-grid{ position:relative; display:flex; align-items:center; justify-content:center; width:100%; height:100%; }
 .rsvp-photo-grid img{
   width:44%; max-width:200px; height:auto; aspect-ratio:181/235; object-fit:cover; display:block;
@@ -214,7 +211,7 @@ img,svg.art{ display:block; width:100%; max-width:100%; }
 }
 .rsvp-photo-grid img:first-child{ transform:rotate(-7deg) translate(14px,8px); z-index:1; }
 .rsvp-photo-grid img:last-child{ transform:rotate(6deg) translate(-14px,-6px); z-index:2; }
-.rsvp-copy p:not(.eyebrow){ margin:22px 0 28px; color:var(--ink-soft); max-width:40ch; }
+.rsvp-copy p:not(.eyebrow){ margin:22px auto 28px; color:var(--ink-soft); max-width:40ch; }
 .rsvp-copy h2{ font-family:var(--display); font-size:clamp(32px,3.8vw,44px); }
 .button{
   display:inline-flex; align-items:center; gap:16px; background:var(--forest); color:var(--paper);
@@ -273,7 +270,8 @@ img,svg.art{ display:block; width:100%; max-width:100%; }
 
 /* ---------- Pie ---------- */
 footer{ display:flex; justify-content:space-between; align-items:center; gap:16px; padding:30px 6%; border-top:1px solid var(--line); background:var(--paper); }
-.footer-names{ font:30px var(--script); text-decoration:none; color:var(--forest); }
+.footer-names{ display:flex; text-decoration:none; }
+.footer-names img{ height:48px; width:auto; }
 .text-link{ font:10px var(--sans); letter-spacing:.1em; text-transform:uppercase; text-decoration:none; border-bottom:1px solid currentColor; padding-bottom:4px; color:var(--ink-soft); }
 @media(max-width:600px){ footer{ flex-direction:column; text-align:center; } }
 
@@ -446,9 +444,6 @@ input[type="checkbox"]:checked::after{ transform:scale(1); }
 <!-- RSVP -->
 <section class="rsvp-band" id="formulario">
   <div class="rsvp">
-    <div class="art-frame rsvp-art">
-      <img class="rsvp-strip" src="assets/fotomaton-rsvp.jpg" alt="Tira de fotomatón de José y María juntos al atardecer" loading="lazy" />
-    </div>
     <div class="rsvp-copy">
       <p class="eyebrow">Confirmación</p>
       <h2>¿Nos acompañáis?</h2>
@@ -582,7 +577,7 @@ input[type="checkbox"]:checked::after{ transform:scale(1); }
 </main>
 
 <footer>
-  <a class="footer-names" href="#inicio">José &amp; María</a>
+  <a class="footer-names" href="#inicio" aria-label="José y María, volver arriba"><img src="assets/logo-mj.png" alt="" /></a>
   <a class="text-link" href="#inicio">Volver arriba ↑</a>
 </footer>
 </div>
