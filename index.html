@@ -283,6 +283,7 @@ footer{ display:flex; justify-content:space-between; align-items:center; gap:16p
 .footer-names{ display:flex; text-decoration:none; }
 .footer-names img{ height:48px; width:auto; }
 .text-link{ font:10px var(--sans); letter-spacing:.1em; text-transform:uppercase; text-decoration:none; border-bottom:1px solid currentColor; padding-bottom:4px; color:var(--ink-soft); }
+.admin-link{ opacity:.55; font-size:15px; border-bottom-style:dotted; }
 @media(max-width:600px){ footer{ flex-direction:column; text-align:center; } }
 
 /* ---------- Modal de confirmación ---------- */
@@ -330,6 +331,7 @@ input[type="checkbox"]::after{ content:""; width:8px; height:8px; background:var
 input[type="checkbox"]:checked::after{ transform:scale(1); }
 [hidden]{ display:none !important; }
 .step-actions{ display:flex; justify-content:flex-end; gap:12px; margin-top:4px; }
+.form-error{ margin:4px 0 0; color:#9a4a3a; font-size:16px; text-align:right; }
 .form-success{ text-align:center; padding:20px 0; }
 .form-success h3{ font-family:var(--display); font-size:2.2rem; margin-bottom:10px; }
 .form-success p{ color:var(--ink-soft); }
@@ -553,6 +555,7 @@ dialog:focus,dialog:focus-visible{ outline:none; }
           <button class="button ghost" type="button" data-back>Volver</button>
           <button class="button" type="submit">Enviar confirmación</button>
         </div>
+        <p class="form-error" id="formError" role="alert" hidden>No hemos podido enviar tu confirmación. Inténtalo de nuevo en unos minutos.</p>
       </section>
     </form>
     <div class="form-success" id="formSuccess" hidden>
@@ -605,6 +608,7 @@ dialog:focus,dialog:focus-visible{ outline:none; }
 <footer>
   <a class="footer-names" href="#inicio" aria-label="José y María, volver arriba"><img src="assets/logo-mj.png" alt="" /></a>
   <a class="text-link" href="#inicio">Volver arriba ↑</a>
+  <a class="text-link admin-link" href="admin.html" rel="nofollow">Acceso novios</a>
 </footer>
 </div>
 
@@ -754,24 +758,26 @@ document.getElementById('openItineraryZoom').addEventListener('click', () => iti
 document.getElementById('closeItineraryZoom').addEventListener('click', () => itineraryZoom.close());
 itineraryZoom.addEventListener('click', e => { if (e.target === itineraryZoom) itineraryZoom.close(); });
 
-/* Las respuestas se guardan en una hoja de Google Sheets (pestañas «Asistencia» y «Canciones»).
-   Pega aquí la URL de la aplicación web de Apps Script (ver apps-script/Code.gs). */
-const FORM_ENDPOINT = '';
+/* Las respuestas se envían a la API de Azure (api/) y se ven en la zona privada (admin.html). */
+const FORM_ENDPOINT = '/api/confirmacion';
 
 weddingForm.addEventListener('submit', async e => {
   e.preventDefault();
   if (weddingForm.querySelector('[name="bot-field"]').value) return; // honeypot
-  const data = Object.fromEntries(new FormData(weddingForm).entries());
-  delete data['bot-field'];
-  if (FORM_ENDPOINT) {
-    try {
-      await fetch(FORM_ENDPOINT, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(data) });
-    } catch (err) { console.error('No se pudo enviar la confirmación', err); }
-  } else {
-    console.warn('FORM_ENDPOINT vacío: la confirmación no se está guardando', data);
-  }
-  weddingForm.hidden = true;
-  formSuccess.hidden = false;
+  const send = weddingForm.querySelector('button[type="submit"]');
+  const errorBox = document.getElementById('formError');
+  errorBox.hidden = true; send.disabled = true;
+  try {
+    const res = await fetch(FORM_ENDPOINT, {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(Object.fromEntries(new FormData(weddingForm).entries()))
+    });
+    if (!res.ok) throw new Error(String(res.status));
+    weddingForm.hidden = true;
+    formSuccess.hidden = false;
+  } catch (err) {
+    errorBox.hidden = false;
+  } finally { send.disabled = false; }
 });
 
 /* Copiar número de cuenta */
