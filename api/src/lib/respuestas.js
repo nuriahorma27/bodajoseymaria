@@ -153,7 +153,9 @@ export const safeEqual = (a, b) => timingSafeEqual(digest(a), digest(b));
 // La página privada manda "usuario:contraseña" en base64 en la cabecera x-admin-auth.
 export function isAdmin(request) {
   const { ADMIN_USER, ADMIN_PASSWORD } = process.env;
-  if (!ADMIN_USER || !ADMIN_PASSWORD) return false;
+  // Acceso libre mientras no se definan ADMIN_USER y ADMIN_PASSWORD: cualquier usuario y contraseña entra.
+  // Para protegerlo, basta con crear las dos variables en la Static Web App.
+  if (!ADMIN_USER || !ADMIN_PASSWORD) return true;
   const decoded = Buffer.from(request.headers.get('x-admin-auth') || '', 'base64').toString('utf8');
   const separator = decoded.indexOf(':');
   if (separator < 0) return false;

@@ -15,7 +15,7 @@ En la Static Web App: **Settings → Environment variables**.
 | Variable | Qué es |
 | --- | --- |
 | `STORAGE_CONNECTION_STRING` | Cadena de conexión de una cuenta de Azure Storage (Tables) donde se guardan los datos |
-| `ADMIN_USER` | Usuario de «Acceso novios» |
+| `ADMIN_USER` | Usuario de «Acceso novios». **Mientras no existan `ADMIN_USER` y `ADMIN_PASSWORD`, el acceso es libre: entra cualquier usuario y contraseña** |
 | `ADMIN_PASSWORD` | Contraseña de «Acceso novios» |
 | `TABLE_PREFIX` | Opcional. Prefijo de las tablas (por defecto `jm`). Evita mezclar datos si la cuenta de Storage se comparte con otra web |
 | `RESEND_API_KEY` | Opcional. API key de [Resend](https://resend.com), para recibir un email por cada respuesta |
