@@ -15,7 +15,7 @@ window.addEventListener('pageshow', () => window.scrollTo({top: 0, left: 0, beha
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Italiana&family=Raleway:wght@200;300;400&family=Pinyon+Script&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Italiana&family=Raleway:wght@200;300;400&family=Pinyon+Script&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
 <style>
 /*
   Plan de diseño
@@ -337,6 +337,10 @@ input[type="checkbox"]:checked::after{ transform:scale(1); }
 .faq-item p{ color:#263d22; font-size:18px; line-height:1.5; }
 .text-link{ font:italic 400 17px var(--serif); letter-spacing:.02em; text-transform:none; color:#263d22; }
 .form-modal h2{ font-family:var(--serif); font-weight:400; color:#263d22; }
+/* Sección de confirmación en negrita */
+.rsvp-copy .eyebrow{ font-weight:600; }
+.rsvp-copy h2{ font-weight:700; }
+.rsvp-copy p:not(.eyebrow){ font-weight:600; }
 </style>
 </head>
 <body>
@@ -556,7 +560,6 @@ input[type="checkbox"]:checked::after{ transform:scale(1); }
 
 <!-- PREGUNTAS FRECUENTES -->
 <section class="faq" id="preguntas" aria-label="Preguntas frecuentes">
-  <p class="eyebrow">Antes de venir</p>
   <h2>Preguntas frecuentes</h2>
   <div class="faq-list">
     <details class="faq-item">
