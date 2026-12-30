@@ -202,9 +202,10 @@ img,svg.art{ display:block; width:100%; max-width:100%; }
 .memory-gallery{ padding:0; background:rgba(248,244,233,.92); }
 .gallery-heading{ text-align:center; padding:46px 20px 40px; }
 .gallery-heading h2{ font:400 clamp(34px,4vw,50px) var(--script); color:#2c3a23; }
-.memory-viewport{ overflow:hidden; display:flex; justify-content:center; }
-.memory-track{ display:flex; width:max-content; margin:0 auto; }
+.memory-viewport{ overflow:hidden; }
+.memory-track{ display:flex; width:max-content; animation:marquee 34s linear infinite; }
 @keyframes marquee{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+@media(hover:hover){ .memory-track:hover{ animation-play-state:paused; } }
 @media(prefers-reduced-motion:reduce){ .memory-track{ animation:none; } }
 .memory-slide{ flex:0 0 auto; padding:0 6px; }
 .memory-slide .art-frame{ aspect-ratio:.72; }
@@ -443,6 +444,11 @@ dialog:focus,dialog:focus-visible{ outline:none; }
   <div class="memory-viewport">
     <div class="memory-track" id="memoryTrack">
       <figure class="memory-slide"><div class="art-frame"><img src="assets/carrusel-foto.jpg" alt="José y María enseñando el anillo de compromiso" /></div></figure>
+      <figure class="memory-slide" aria-hidden="true"><div class="art-frame"><img src="assets/carrusel-foto.jpg" alt="" /></div></figure>
+      <figure class="memory-slide" aria-hidden="true"><div class="art-frame"><img src="assets/carrusel-foto.jpg" alt="" /></div></figure>
+      <figure class="memory-slide" aria-hidden="true"><div class="art-frame"><img src="assets/carrusel-foto.jpg" alt="" /></div></figure>
+      <figure class="memory-slide" aria-hidden="true"><div class="art-frame"><img src="assets/carrusel-foto.jpg" alt="" /></div></figure>
+      <figure class="memory-slide" aria-hidden="true"><div class="art-frame"><img src="assets/carrusel-foto.jpg" alt="" /></div></figure>
     </div>
   </div>
   <p class="gallery-closing">y brindaremos por lo que está por llegar.</p>
