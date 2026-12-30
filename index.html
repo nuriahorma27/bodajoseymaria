@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#27402a" />
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
 <meta name="description" content="José y María · 15 de mayo de 2027. Toda la información para celebrar nuestra boda." />
 <title>José & María · Nos casamos</title>
 <script>
@@ -236,8 +237,9 @@ img,svg.art{ display:block; width:100%; max-width:100%; }
 }
 .wedding-list .account{
   font-family:var(--clean-sans); font-size:clamp(13px,3.4vw,20px); letter-spacing:.03em;
-  font-weight:500; color:var(--ink); white-space:nowrap;
+  font-weight:500; color:var(--ink); white-space:nowrap; text-decoration:none;
 }
+.wedding-list .account a,.wedding-list a[x-apple-data-detectors]{ color:inherit !important; text-decoration:none !important; }
 .copy-btn{
   flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px;
   background:transparent; color:var(--forest-2); border:1px solid var(--line); border-radius:50%;
