@@ -194,7 +194,7 @@ img,svg.art{ display:block; width:100%; max-width:100%; }
 .gallery-heading h2{ font:400 clamp(34px,4vw,50px) var(--script); color:#2c3a23; }
 .memory-viewport{ overflow:hidden; }
 .memory-track{ display:flex; width:max-content; animation:marquee 34s linear infinite; }
-.memory-track:hover{ animation-play-state:paused; }
+@media(hover:hover){ .memory-track:hover{ animation-play-state:paused; } }
 @keyframes marquee{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
 @media(prefers-reduced-motion:reduce){ .memory-track{ animation:none; } }
 .memory-slide{ flex:0 0 auto; padding:0 6px; }
