@@ -84,7 +84,7 @@ img,svg.art{ display:block; width:100%; max-width:100%; }
   position:relative; width:calc(100% - 140px); max-width:960px; margin:0 auto;
   background:transparent; box-shadow:0 25px 90px rgba(0,0,0,.45);
   border:1px solid rgba(255,255,255,.12);
-  overflow:hidden;
+  overflow:hidden; overflow:clip; /* clip no rompe el position:sticky de la cabecera */
 }
 
 /* ---------- Cabecera ---------- */
@@ -151,8 +151,11 @@ img,svg.art{ display:block; width:100%; max-width:100%; }
 .hero-heading .eyebrow{ font-family:var(--clean-sans); color:#3f5c37; font-size:12px; margin-bottom:0; }
 .hero-heading h1{ font:400 clamp(46px,8vw,78px)/1.1 var(--script); letter-spacing:0; white-space:nowrap; color:#263d22; }
 .hero-heading h1 .amp{ font-size:.7em; margin:0 .08em; }
-.hero-announcement{ font:500 24px/1.4 var(--clean-sans); letter-spacing:.12em; color:#263d22; margin-top:-6px; }
-.hero-time{ font:500 20px/1.4 var(--clean-sans); letter-spacing:.14em; text-transform:uppercase; color:#3f5c37; margin-top:-14px; }
+.hero-datetime{ display:flex; flex-direction:column; align-items:center; gap:0; margin-top:-6px; white-space:nowrap; }
+.hero-announcement{ font:500 24px/1.4 var(--clean-sans); letter-spacing:.12em; color:#263d22; }
+.hero-time{ font:500 20px/1.4 var(--clean-sans); letter-spacing:.14em; text-transform:uppercase; color:#3f5c37; margin-top:-8px; }
+/* copia fija que viaja hasta la cabecera al hacer scroll (móvil) */
+.dock-date{ position:fixed; top:0; left:50%; z-index:30; pointer-events:none; transform-origin:50% 50%; will-change:transform; }
 @media(max-width:700px){
   .hero{ padding:64px 16px 56px; min-height:400px; }
 }
@@ -162,19 +165,46 @@ img,svg.art{ display:block; width:100%; max-width:100%; }
 .welcome-text{ max-width:560px; margin:0 auto; }
 .welcome-text p{ margin:0 0 10px; color:#263d22; font-size:17px; line-height:1.45; }
 .welcome-text .welcome-sign{ font:400 clamp(30px,4.5vw,38px)/1.2 var(--script); color:#263d22; margin:14px 0 0; }
+.js-motion .welcome .reveal{ filter:blur(7px); transition:opacity 1.2s ease, transform 1.2s cubic-bezier(.16,1,.3,1), filter 1.2s ease; }
+.js-motion .welcome .reveal.visible{ filter:none; }
+/* la tira de fotomatón "sale" de arriba abajo, como impresa */
+.js-motion .welcome-photo.reveal{ transform:none; filter:none; }
+.js-motion .welcome-photo.reveal img{ clip-path:inset(-10px -50px 100% -50px); transform:translateY(-18px);
+  transition:transform 2.4s cubic-bezier(.22,.8,.2,1), clip-path 2.6s cubic-bezier(.3,.7,.2,1); }
+.js-motion .welcome-photo.reveal.visible img{ clip-path:inset(-10px -50px -60px -50px); transform:none; }
 .welcome-logo{ display:block; height:48px; width:auto; margin:22px auto 0; }
 .welcome-photo{ margin:40px auto 0; display:flex; justify-content:center; }
 .welcome-photo img{ width:103px; height:auto; object-fit:contain; box-shadow:0 14px 34px rgba(31,26,16,.3); }
 
-/* ---------- El recorrido del día ---------- */
-.journey{ background:rgba(248,244,233,.92); padding:70px 6%; }
+/* ---------- El recorrido del día: papel plegado en tres ---------- */
+.journey{ background:rgba(248,244,233,.92); padding:0; }
+.journey-sticky{ padding:28px 6% 0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
 .itinerary-frame{
-  display:block; width:100%; max-width:620px; margin:0 auto; background:var(--paper);
-  border:1px solid #d9d4c2; box-shadow:0 3px 10px rgba(0,0,0,.08); padding:0; cursor:zoom-in;
+  --a2:0deg; --a3:0deg; --sh2:0; --sh3:0;
+  position:relative; cursor:zoom-in; outline:none;
+  width:min(100%,620px,calc((100svh - 190px) * 2 / 3)); aspect-ratio:2/3;
 }
-.itinerary-frame img{ width:100%; display:block; }
-@media(max-width:700px){ .journey{ padding:56px 3%; } }
-.journey-cta{ text-align:center; margin-top:36px; }
+.fold-scene{ position:absolute; inset:0; perspective:1600px; perspective-origin:50% 0%; }
+.fold-panel{ position:absolute; left:0; width:100%; height:33.3334%; transform-style:preserve-3d; transform-origin:50% 0; }
+.fp1{ top:0; }
+.fp2{ top:33.3333%; transform:rotateX(var(--a2)) translateZ(-1px); }
+.fp3{ top:100%; height:100%; transform:rotateX(var(--a3)) translateZ(-1px); }
+.face{
+  position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  background:#f8efe9 url("assets/itinerario.jpg") no-repeat; background-size:100% 300%;
+  box-shadow:0 0 0 1px rgba(120,90,60,.14);
+}
+.fp1 .front{ background-position:0 0%; box-shadow:0 0 0 1px rgba(120,90,60,.14), 0 3px 10px rgba(0,0,0,.08); }
+.fp2 > .front{ background-position:0 50%; }
+.fp3 > .front{ background-position:0 100%; }
+.face.back{ transform:rotateX(180deg); background:linear-gradient(#efe4d4,#e6d9c6); }
+.face::after{ content:""; position:absolute; inset:0; background:#2a1d10; opacity:0; pointer-events:none; }
+.fp2 > .face::after{ opacity:calc(var(--sh2) * .28); }
+.fp3 > .face::after{ opacity:calc(var(--sh3) * .28); }
+.js-motion .journey-stage{ height:300vh; }
+.js-motion .journey-sticky{ position:sticky; top:58px; height:calc(100svh - 58px); padding-top:0; }
+@media(prefers-reduced-motion:reduce){ .journey-stage{ height:auto !important; } .journey-sticky{ position:static !important; height:auto !important; padding-top:28px !important; } }
+.journey-cta{ text-align:center; margin:22px 0 28px; }
 .journey-cta a{
   display:inline-flex; align-items:center; gap:8px; text-decoration:none; font:600 12px var(--sans);
   letter-spacing:.14em; text-transform:uppercase; border-bottom:2px solid var(--forest); padding-bottom:5px; color:var(--forest-2);
@@ -387,8 +417,10 @@ dialog:focus,dialog:focus-visible{ outline:none; }
   <div class="hero-heading" id="heroHeading">
     <p class="eyebrow">Nos casamos</p>
     <h1>José<span class="amp">&amp;</span>María</h1>
-    <p class="hero-announcement">15 de Mayo 2027</p>
-    <p class="hero-time">11:45 h</p>
+    <div class="hero-datetime" id="heroDate">
+      <p class="hero-announcement">15 de Mayo 2027</p>
+      <p class="hero-time">11:45 h</p>
+    </div>
     <div class="hero-countdown" role="timer" aria-label="Tiempo restante hasta la boda, a las 11:45">
       <div><strong data-count="days">—</strong><span>Días</span></div><b aria-hidden="true">:</b>
       <div><strong data-count="hours">—</strong><span>Horas</span></div><b aria-hidden="true">:</b>
@@ -401,29 +433,39 @@ dialog:focus,dialog:focus-visible{ outline:none; }
 
 <!-- MENSAJE DE BIENVENIDA -->
 <section class="welcome" id="bienvenida" aria-label="Mensaje de José y María">
-  <div class="welcome-text reveal">
-    <p>Estamos muy felices e ilusionados de poder compartir uno de los días más especiales de nuestras vidas con todas las personas que queremos.</p>
-    <p>Estamos preparando cada detalle con muchísimo cariño y nos encantaría que formarais parte de este día tan importante para nosotros.</p>
-    <p>En esta web encontraréis toda la información sobre la boda y podréis confirmar vuestra asistencia en el apartado de «Asistencia». Os agradeceríamos que nos confirmarais lo antes posible para poder organizarlo todo de la mejor manera.</p>
-    <p>Gracias por acompañarnos siempre, y formar parte de nuestras vidas.</p>
-    <p>¡Tenemos muchísimas ganas de celebrarlo con vosotros!</p>
-    <p>Con todo nuestro cariño,</p>
-    <p class="welcome-sign">José y María</p>
-    <img class="welcome-logo" src="assets/logo-mj.png" alt="Monograma de José y María" loading="lazy" />
+  <div class="welcome-text">
+    <p class="reveal">Estamos muy felices e ilusionados de poder compartir uno de los días más especiales de nuestras vidas con todas las personas que queremos.</p>
+    <p class="reveal">Estamos preparando cada detalle con muchísimo cariño y nos encantaría que formarais parte de este día tan importante para nosotros.</p>
+    <p class="reveal">En esta web encontraréis toda la información sobre la boda y podréis confirmar vuestra asistencia en el apartado de «Asistencia». Os agradeceríamos que nos confirmarais lo antes posible para poder organizarlo todo de la mejor manera.</p>
+    <p class="reveal">Gracias por acompañarnos siempre, y formar parte de nuestras vidas.</p>
+    <p class="reveal">¡Tenemos muchísimas ganas de celebrarlo con vosotros!</p>
+    <p class="reveal">Con todo nuestro cariño,</p>
+    <p class="welcome-sign reveal">José y María</p>
+    <img class="welcome-logo reveal" src="assets/logo-mj.png" alt="Monograma de José y María" loading="lazy" />
   </div>
   <figure class="welcome-photo reveal">
     <img src="assets/fotomaton-anillo.jpg" alt="José y María en un fotomatón enseñando el anillo de compromiso" loading="lazy" />
   </figure>
 </section>
 
-<!-- DÓNDE: recorrido del día -->
+<!-- DÓNDE: recorrido del día (el papel se desdobla al hacer scroll) -->
 <section class="journey" id="itinerario" aria-label="Recorrido de la boda">
-  <button type="button" class="itinerary-frame" id="openItineraryZoom" aria-label="Ver itinerario a tamaño completo">
-    <img src="assets/itinerario.jpg" alt="Itinerario ilustrado: ceremonia en la Basílica de Jesús de Medinaceli (Madrid), trayecto por la A-6 pasando por Torrelodones, y celebración en la Finca El Pendolero" loading="eager" />
-  </button>
-  <p class="journey-cta"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Finca+El+Pendolero" target="_blank" rel="noopener">Cómo llegar
-    <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="8 7 17 7 17 16"/></svg>
-  </a></p>
+  <div class="journey-stage" id="journeyStage">
+    <div class="journey-sticky">
+      <div class="itinerary-frame" id="openItineraryZoom" role="button" tabindex="0" aria-label="Itinerario ilustrado: ceremonia en la Basílica de Jesús de Medinaceli (Madrid), trayecto por la A-6 pasando por Torrelodones, y celebración en la Finca El Pendolero. Pulsa para verlo a tamaño completo">
+        <div class="fold-scene" id="foldScene">
+          <div class="fold-panel fp1"><span class="face front"></span></div>
+          <div class="fold-panel fp2" id="fp2">
+            <span class="face front"></span><span class="face back"></span>
+            <div class="fold-panel fp3" id="fp3"><span class="face front"></span><span class="face back"></span></div>
+          </div>
+        </div>
+      </div>
+      <p class="journey-cta"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Finca+El+Pendolero" target="_blank" rel="noopener">Cómo llegar
+        <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="8 7 17 7 17 16"/></svg>
+      </a></p>
+    </div>
+  </div>
 </section>
 
 <!-- GALERÍA: cada art-frame se sustituye por una foto real cuando lleguen -->
@@ -635,6 +677,72 @@ if (heroHeading && heroFrame && !window.matchMedia('(prefers-reduced-motion: red
   updateFade();
 }
 
+/* La fecha y la hora viajan hasta la cabecera, junto al logo (móvil) */
+(() => {
+  const src = document.getElementById('heroDate');
+  const mobile = window.matchMedia('(max-width:760px)');
+  if (!src || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const HEADER_MID = 29, END_SCALE = .6;
+  let dock = null, y0 = 0, h = 0;
+  const docY = el => { let y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; };
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const update = () => {
+    if (!dock) return;
+    const range = Math.max(1, y0 - HEADER_MID);
+    const p = clamp(window.scrollY / range, 0, 1);
+    const y = Math.max(y0 - window.scrollY, HEADER_MID); // sube con la página y se queda pegada arriba
+    const sc = 1 - p * (1 - END_SCALE);
+    dock.style.transform = `translate(-50%, ${(y - h / 2).toFixed(1)}px) scale(${sc.toFixed(3)})`;
+  };
+  const setup = () => {
+    if (!mobile.matches) {
+      if (dock) { dock.remove(); dock = null; src.style.visibility = ''; }
+      return;
+    }
+    if (!dock) {
+      dock = src.cloneNode(true);
+      dock.removeAttribute('id'); dock.classList.add('dock-date'); dock.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(dock);
+      src.style.visibility = 'hidden';
+    }
+    h = src.offsetHeight; y0 = docY(src) + h / 2;
+    update();
+  };
+  window.addEventListener('scroll', update, {passive:true});
+  window.addEventListener('resize', setup);
+  window.addEventListener('load', setup);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setup);
+  setup();
+})();
+
+/* El itinerario es un papel plegado en tres que se desdobla al hacer scroll */
+(() => {
+  const stage = document.getElementById('journeyStage');
+  const frame = document.getElementById('openItineraryZoom');
+  if (!stage || !frame || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const sticky = stage.querySelector('.journey-sticky');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+  let ticking = false;
+  const render = () => {
+    ticking = false;
+    const range = Math.max(1, stage.offsetHeight - sticky.offsetHeight);
+    const sy = 58 - stage.getBoundingClientRect().top;
+    const p = clamp(sy / range, 0, 1);
+    const t2 = ease(clamp((p - .06) / .40, 0, 1));
+    const t3 = ease(clamp((p - .44) / .40, 0, 1));
+    const a2 = 180 * (1 - t2), a3 = -180 * (1 - t3);
+    frame.style.setProperty('--a2', a2.toFixed(2) + 'deg');
+    frame.style.setProperty('--a3', a3.toFixed(2) + 'deg');
+    frame.style.setProperty('--sh2', Math.abs(Math.sin(a2 * Math.PI / 180)).toFixed(3));
+    frame.style.setProperty('--sh3', Math.abs(Math.sin((a2 + a3) * Math.PI / 180)).toFixed(3));
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(render); } };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  render();
+})();
+
 /* Aparición suave al hacer scroll */
 const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
   if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); }
@@ -736,6 +844,7 @@ formModal.addEventListener('close', () => document.body.classList.remove('modal-
 /* Zoom del itinerario */
 const itineraryZoom = document.getElementById('itinerary-zoom');
 document.getElementById('openItineraryZoom').addEventListener('click', () => itineraryZoom.showModal());
+document.getElementById('openItineraryZoom').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); itineraryZoom.showModal(); } });
 document.getElementById('closeItineraryZoom').addEventListener('click', () => itineraryZoom.close());
 itineraryZoom.addEventListener('click', e => { if (e.target === itineraryZoom) itineraryZoom.close(); });
 
