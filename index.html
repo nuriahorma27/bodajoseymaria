@@ -343,6 +343,7 @@ input[type="checkbox"]:checked::after{ transform:scale(1); }
 }
 .rsvp-copy h2,.wedding-list h2,.faq h2{ font:400 clamp(34px,5vw,44px)/1.15 var(--serif); color:#263d22; }
 .rsvp-copy p:not(.eyebrow),.wedding-list p:not(.eyebrow){ color:#263d22; font-size:19px; line-height:1.5; }
+.wedding-list .gift-title{ font-size:clamp(28px,7vw,40px); line-height:1.2; }
 .wedding-list .account{ font:600 clamp(12px,3.6vw,22px) var(--serif); font-variant-numeric:lining-nums; letter-spacing:.04em; color:#263d22; }
 .button{ font:600 12px var(--serif); letter-spacing:.14em; }
 .faq-item summary{ color:#263d22; font-size:20px; }
@@ -440,7 +441,7 @@ dialog:focus,dialog:focus-visible{ outline:none; }
 
 <!-- GALERÍA: cada art-frame se sustituye por una foto real cuando lleguen -->
 <section class="memory-gallery" aria-labelledby="gallery-title">
-  <div class="gallery-heading reveal"><h2 id="gallery-title">Celebraremos todo lo vivido.</h2></div>
+  <div class="gallery-heading reveal"><h2 id="gallery-title">Ocho años juntos</h2></div>
   <div class="memory-viewport">
     <div class="memory-track" id="memoryTrack">
       <figure class="memory-slide"><div class="art-frame"><img src="assets/carrusel-01.jpg" alt="Foto de María y José" style="object-position:62% 50%" loading="lazy" /></div></figure>
@@ -467,7 +468,7 @@ dialog:focus,dialog:focus-visible{ outline:none; }
       <figure class="memory-slide" aria-hidden="true"><div class="art-frame"><img src="assets/carrusel-08.jpg" alt="" loading="lazy" /></div></figure>
     </div>
   </div>
-  <p class="gallery-closing">y brindaremos por lo que está por llegar.</p>
+  <p class="gallery-closing">Y el mejor capítulo empieza aquí</p>
 </section>
 
 <!-- RSVP -->
@@ -573,9 +574,8 @@ dialog:focus,dialog:focus-visible{ outline:none; }
 
 <!-- LISTA DE BODA -->
 <section class="wedding-list" id="lista-boda">
-  <p class="eyebrow">El mejor regalo es vuestra asistencia</p>
-  <h2>Gracias</h2>
-  <p>Para quienes además queráis ayudarnos a comenzar esta nueva etapa, os facilitamos nuestro número de cuenta.</p>
+  <h2 class="gift-title">¡El mejor regalo es que vengáis a celebrarlo con nosotros!</h2>
+  <p>Pero si queréis contribuir a nuestro viaje de novios, o a lo que está por venir, os lo ponemos fácil aquí abajo.</p>
   <div class="account-wrap">
     <span class="account" id="accountNumber">ES39 0182 5322 2900 0561 9278</span>
     <button type="button" class="copy-btn" id="copyAccountBtn" aria-label="Copiar número de cuenta" title="Copiar número de cuenta">
