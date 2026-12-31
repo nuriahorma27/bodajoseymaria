@@ -24,10 +24,15 @@ async function listChunks(client, seccion) {
   return rows.sort((a, b) => a.rowKey.localeCompare(b.rowKey));
 }
 
+// Mientras no hay lista de invitados guardada, se envía la inicial (del Excel de los novios) para que el panel la use de partida.
+// El archivo invitados-seed.js es opcional y no se sube al repositorio (son datos personales).
+const semilla = await import('./invitados-seed.js').then(m => m.INVITADOS_SEED, () => null);
+const vacia = seccion => ({ rev: 0, data: null, ...(seccion === 'invitados' && semilla ? { seed: semilla } : {}) });
+
 export async function readSeccion(seccion) {
-  if (!storageConfigured()) return { rev: 0, data: null };
+  if (!storageConfigured()) return vacia(seccion);
   const rows = await listChunks(table(), seccion);
-  if (!rows.length) return { rev: 0, data: null };
+  if (!rows.length) return vacia(seccion);
   return { rev: Number(rows[0].rev) || 0, data: JSON.parse(rows.map(r => r.json).join('')) };
 }
 

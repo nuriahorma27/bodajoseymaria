@@ -2,3 +2,6 @@
 node_modules/
 npm-debug.log*
 
+
+# Datos personales: lista inicial de invitados
+api/src/lib/invitados-seed.js

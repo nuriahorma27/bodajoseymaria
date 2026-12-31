@@ -36,8 +36,23 @@
   const saveState = $('#save-state');
   const setSave = (t, bad) => { saveState.textContent = t; saveState.classList.toggle('bad', !!bad); };
 
+  // Lista inicial (la envía la API): José, María y sus invitados, con el menú que marcan los colores del Excel.
+  function seedInvitados() {
+    const S = INVITADOS_SEED; if (!S || !S.length) return null;
+    const mk = (nombre, tipo, opciones) => ({ id: uid(), nombre, tipo, ...(opciones ? { opciones } : {}) });
+    const cMenu = mk('Menú', 'lista', 'Adultos,Menú adolescente,Menú niños,Niños sin menú,Embarazada'), cNotas = mk('Notas', 'texto');
+    const columnas = [mk('Alergias', 'texto'), mk('Dirección', 'texto'), cMenu, cNotas, mk('Invitación entregada', 'sino'), mk('Regalo', 'sino'), mk('Cantidad (regalo)', 'numero'), mk('Agradecimiento enviado', 'sino')];
+    const invitados = S.map(([full, grupo, menu, tipo, viene, nota]) => {
+      const [nombre, apellido] = splitName(full);
+      const g = { id: uid(), nombre, apellido, viene, grupo, subgrupo: '', tipo, extra: {} };
+      g.extra[cMenu.id] = menu; if (nota) g.extra[cNotas.id] = nota;
+      return g;
+    });
+    return { invitados, columnas, grupos: ['Novios', 'Familia del novio', 'Familia de la novia', 'Amigos del novio', 'Amigos de la novia'], vinculos: {} };
+  }
+  let INVITADOS_SEED = null;
   const defaults = {
-    invitados: () => ({ invitados: [], columnas: ['Dirección', 'Alergias', 'Invitación entregada', 'Regalo', 'Cantidad (regalo)', 'Agradecimiento enviado'].map(n => ({ id: uid(), nombre: n, tipo: /entregada|^Regalo|enviado/.test(n) ? 'sino' : n.startsWith('Cantidad') ? 'numero' : 'texto' })), grupos: ['Familia de la novia', 'Familia del novio', 'Amigos de la novia', 'Amigos del novio', 'Amigos comunes', 'Trabajo', 'Otros'], vinculos: {} }),
+    invitados: () => seedInvitados() || ({ invitados: [], columnas: ['Dirección', 'Alergias', 'Invitación entregada', 'Regalo', 'Cantidad (regalo)', 'Agradecimiento enviado'].map(n => ({ id: uid(), nombre: n, tipo: /entregada|^Regalo|enviado/.test(n) ? 'sino' : n.startsWith('Cantidad') ? 'numero' : 'texto' })), grupos: ['Familia de la novia', 'Familia del novio', 'Amigos de la novia', 'Amigos del novio', 'Amigos comunes', 'Trabajo', 'Otros'], vinculos: {} }),
     mesas: () => ({ mesas: [] }),
     presupuesto: () => ({ partidas: initialPartidas() }),
     proveedores: () => ({ manuales: [], autoPagos: {} }),
@@ -64,9 +79,11 @@
     const res = await fetchT(`/api/gestion/${name}`, { headers: headers() });
     if (res.status === 401) { unauthorized(); throw new Error('401'); }
     if (!res.ok) throw new Error('No se ha podido cargar.');
-    const { rev, data } = await res.json();
+    const { rev, data, seed } = await res.json();
+    if (name === 'invitados') INVITADOS_SEED = seed || null;
     const base = defaults[name]();
     SEC[name] = { rev, data: data ? { ...base, ...data } : base, timer: null, saving: false, again: false, fresh: !data };
+    if (name === 'invitados' && !data && INVITADOS_SEED) markDirty(name, true);   // guarda ya la lista inicial para que los ids no cambien entre visitas
     if (name === 'invitados' && data) {
       const d = SEC[name].data, ejemplo = defaults.invitados().grupos, usados = new Set(d.invitados.map(g => g.grupo));
       const limpios = d.grupos.filter(g => usados.has(g) || !ejemplo.includes(g));
